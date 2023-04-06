@@ -3,7 +3,7 @@ New content is added to Fiddle with **packs**.
 ### Adding packs
 
 Packs can be placed into the `fiddle_packs` folder in the server root.
-A Fiddle pack is an archive file (`.rar` or `.zip`), for example: `fiddle_packs/willows.rar`.
+A Fiddle pack is an archive file (`.rar` or `.zip`), for example: `fiddle_packs/Willows.rar`.
 
 ### Making packs
 
