@@ -67,20 +67,19 @@ This folder contains a file for each new block type.
 
 JSON format (`*` = required):
 
-<img src="images/tags/compound.png" alt="Object" width="16px"> *root*
-
-* <img src="images/tags/string.png" alt="String" width="16px"> **archetype**
-  The archetype determines which block states this block has, and how those states work.
-  Basically, by choosing an archetype, you get a specific set of features for free from vanilla.
-  \
-  For example, if you use the `rotated_pillar_block` archetype, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.\
-  \
-  Currently, the only possible archetypes are:
-  * `block`
-    The most basic type of block: a cube with only 1 block state.
-    &nbsp;
-  
-  Which other properties are necessary depends on the chosen archetype.
+```groovy
+{
+  "archetype"*: string - The archetype of this block.
+      The archetype determines which block states this block has,
+      and inherits all the effects of the archetype.
+      > For example, if you use the "rotated_pillar_block" archetype,
+        the block will have 3 block states (one per axis),
+        and these will be placed correctly based on the block face that a player clicks.
+      The possible archetypes are:
+        - "block"
+            The most basic type of block: a cube with only 1 block state.
+}
+```
 
 #### Examples
 
@@ -96,10 +95,12 @@ JSON format (`*` = required):
 This folder contains a file for each new item type.
 
 JSON format (`*` = required):
-```perl
+```groovy
 {
   "archetype"*: string - The archetype of this item.
-    Currently, the only possible archetypes are:
+    The archetype determines which properties this item has, and how those properties work.
+    Basically, by choosing an archetype,
+    The possible archetypes are:
       - "block"
           An item form of a block with the same namespaced key.
 }
