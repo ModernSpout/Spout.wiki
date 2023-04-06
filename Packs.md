@@ -33,11 +33,11 @@ A pack contains 4 top-level elements:
 This is *similar* to (but not the same as) the `pack.mcmeta` in resource and data packs.
 
 JSON format (`*` = required):
-```perl
+```lua
 {
   "pack"*: {
     "fiddle_pack_format"*: string - The format of the pack. This must be 1.
-      This is NOT related to the pack_format in resource and data packs.
+        This is NOT related to the pack_format in resource and data packs.
     "display_name": string - A nice human-readable name of the pack.
     "description": string - A nice human-readable description of the pack.
   }
@@ -67,7 +67,7 @@ This folder contains a file for each new block type.
 
 JSON format (`*` = required):
 
-```groovy
+```lua
 {
   "archetype"*: string - The archetype of this block.
       The archetype determines which block states this block has,
@@ -84,7 +84,7 @@ JSON format (`*` = required):
 #### Examples
 
 `extensions/willows/blocks/willow_log.json`:
-> ```yaml
+> ```json
 > {
 >   "archetype": "rotated_pillar_block"
 > }
@@ -95,7 +95,7 @@ JSON format (`*` = required):
 This folder contains a file for each new item type.
 
 JSON format (`*` = required):
-```groovy
+```lua
 {
   "archetype"*: string - The archetype of this item.
     The archetype determines which properties this item has, and how those properties work.
@@ -109,7 +109,7 @@ JSON format (`*` = required):
 #### Examples
 
 `extensions/willows/items/willow_log.json`:
-> ```yaml
+> ```json
 > {
 >   "archetype": "block"
 > }
@@ -130,7 +130,7 @@ The top-level subfolders have a namespace as name (for example `assets/minecraft
 
 `assets/willows/blockstates/willow_log.json`
 (based on `assets/minecraft/blockstates/oak_log.json`):
-> ```yaml
+> ```json
 > {
 >   "variants": {
 >     "axis=x": {
@@ -151,7 +151,7 @@ The top-level subfolders have a namespace as name (for example `assets/minecraft
 
 `assets/willows/models/block/willow_log_horizontal.json`
 (based on `assets/minecraft/models/block/oak_log_horizontal.json`):
-> ```yaml
+> ```json
 > {
 >   "parent": "minecraft:block/cube_column_horizontal",
 >   "textures": {
@@ -163,7 +163,7 @@ The top-level subfolders have a namespace as name (for example `assets/minecraft
 
 `assets/willows/models/item/willow_sapling.json`
 (based on `assets/minecraft/models/item/oak_sapling.json`):
-> ```yaml
+> ```json
 > {
 >   "parent": "minecraft:item/generated",
 >   "textures": {
@@ -174,7 +174,7 @@ The top-level subfolders have a namespace as name (for example `assets/minecraft
 
 `assets/willows/lang/en_us.json`
 (based on `assets/minecraft/lang/en_us.json`):
-> ```yaml
+> ```json
 > {
 >   "block.willows.willow_basket": "Willow Basket",
 >   "block.willows.willow_log": "Willow Log",
@@ -200,7 +200,7 @@ The top-level subfolders have a namespace as name (for example `data/willows` fo
 
 `data/willows/recipes/willow_planks.json`
 (based on `data/minecraft/recipes/oak_planks.json`):
-> ```yaml
+> ```json
 > {
 >   "type": "minecraft:crafting_shapeless",
 >   "category": "building",
@@ -219,7 +219,7 @@ The top-level subfolders have a namespace as name (for example `data/willows` fo
 
 `data/willows/tags/blocks/willow_logs.json`
 (based on `data/minecraft/tags/blocks/oak_logs.json`):
-> ```yaml
+> ```json
 > {
 >   "values": [
 >     "willows:willow_log",
@@ -232,7 +232,7 @@ The top-level subfolders have a namespace as name (for example `data/willows` fo
 
 `data/willows/loot_tables/blocks/willow_bookshelf.json`
 (based on `data/minecraft/loot_tables/blocks/bookshelf.json`):
-> ```yaml
+> ```json
 > {
 >   "type": "minecraft:block",
 >   "pools": [
