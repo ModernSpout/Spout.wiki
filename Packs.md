@@ -16,7 +16,7 @@ Fiddle will load every `.rar` file, `.zip` file or folder that is in the `fiddle
 Every resource in a pack has a namespace.
 You must use a fitting namespace for your pack.
 For example, for a pack named Willows, you could use the namespace `willows:`, so that a new block named `willow_log` has the namespaced key `willows:willow_log`.
-Also, all file folders are in a namespace folder (for example the folder `extensions/<namespace>/blocks`, which would be `extensions/willows/blocks` for the `willows:` namespace).
+Also, all file folders are in a namespace folder (for example the folder `assets/<namespace>/textures`, which would be `assets/willows/textures` for the `willows:` namespace).
 
 A pack contains 4 top-level elements:
 * `pack.mcmeta`\
