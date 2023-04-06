@@ -67,21 +67,20 @@ This folder contains a file for each new block type.
 
 JSON format (`*` = required):
 
-<img src="images/tags/compound.png" alt="Object" width="16px">
+<img src="images/tags/compound.png" alt="Object" width="16px"> *root*
 
-> <img src="images/tags/string.png" alt="String" width="16px"> **archetype**
-> 
-> The archetype determines which block states this block has, and how those states work.
-> Basically, by choosing an archetype, you get a specific set of features for free from vanilla.
-> 
-> For example, if you use the `rotated_pillar_block` archetype, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
-> 
-> Currently, the only possible archetypes are:
-> - `block`
->   The most basic type of block: a cube with only 1 block state.
-> 
-> Which other properties are necessary depends on the chosen archetype.
-
+* <img src="images/tags/string.png" alt="String" width="16px"> **archetype**
+  The archetype determines which block states this block has, and how those states work.
+  Basically, by choosing an archetype, you get a specific set of features for free from vanilla.
+  \
+  For example, if you use the `rotated_pillar_block` archetype, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.\
+  \
+  Currently, the only possible archetypes are:
+  * `block`
+    The most basic type of block: a cube with only 1 block state.
+    &nbsp;
+  
+  Which other properties are necessary depends on the chosen archetype.
 
 #### Examples
 
