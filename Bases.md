@@ -1,9 +1,9 @@
-The archetype of a new block or item determines the technical properties that the block or item will have on the server side.
+The base of a new block or item determines some of the technical properties that it has server-side.
 
 # Blocks
 
-The archetype of a new block determines which block states this block has (including their collision boxes), and inherits all the effects of that type of block.
-For example, if you use the `minecraft:rotated_pillar_block` archetype, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
+The base of a new block determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
+For example, if you use the `minecraft:rotated_pillar_block` base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
 
 #### <img src="images/blocks/Oak_Planks.webp" height="32px"> `minecraft:block`
 
@@ -212,11 +212,11 @@ A (growing) amethyst cluster.
 
 # Items
 
-The archetype of a new item determines which properties this item has, and inherits all the effects of that type of item.
+The base of a new item determines which properties this item has, and inherits some common effects of all items with that base.
 
 #### <img src="images/items/Brick_JE2_BE2.webp" height="32px"> `minecraft:item`
 
-The archetype for any item that does not fit one of the other archetypes.
+The base for any item that does not fit one of the other bases.
 
 *Examples:*
 * `minecraft:brick`

@@ -69,14 +69,14 @@ JSON format (`*` = required):
 
 ```lua
 {
-  "archetype"*: string - The archetype of this block.
-      The archetype determines which block states this block has,
-        and inherits all the effects of that type of block.
-      For example, if you use the "minecraft:rotated_pillar_block" archetype,
+  "base"*: string - The base of this block.
+      The base determines which block states this block has (including their collision boxes),
+        and inherits some common effects of all blocks with that base.
+      For example, if you use the "minecraft:rotated_pillar_block" base,
         the block will have 3 block states (one per axis),
         and these will be placed correctly based on the block face that a player clicks.
-      The possible archetypes can be found here:
-        https://github.com/FiddleMC/Fiddle/wiki/Archetypes#Blocks
+      The possible bases can be found here:
+        https://github.com/FiddleMC/Fiddle/wiki/Bases#Blocks
   "closest_vanilla_equivalent"*: "<vanilla block>[<block state>]" or {
     "<block state filter>": "<vanilla block>[<block state>]",
     ...
@@ -109,7 +109,7 @@ JSON format (`*` = required):
 `extensions/willows/blocks/willow_log.json`:
 > ```json
 > {
->   "archetype": "minecraft:rotated_pillar_block",
+>   "base": "minecraft:rotated_pillar_block",
 >   "closest_vanilla_equivalent": {
 >     "*": "minecraft:oak_log[=]"
 >   }
@@ -119,7 +119,7 @@ JSON format (`*` = required):
 or shorter:
 > ```json
 > {
->   "archetype": "minecraft:rotated_pillar_block",
+>   "base": "minecraft:rotated_pillar_block",
 >   "closest_vanilla_equivalent": "minecraft:oak_log[=]"
 > }
 > ```
@@ -127,7 +127,7 @@ or shorter:
 `extensions/dirt_shapes/blocks/dirt_slab.json`:
 > ```json
 > {
->   "archetype": "minecraft:slab_block",
+>   "base": "minecraft:slab_block",
 >   "closest_vanilla_equivalent": {
 >     "type=bottom,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
 >     "type=bottom,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
@@ -140,7 +140,7 @@ or shorter:
 or shorter (use `*` and `=` first, then override the cases where `type=double`):
 > ```json
 > {
->   "archetype": "minecraft:slab_block",
+>   "base": "minecraft:slab_block",
 >   "closest_vanilla_equivalent": {
 >     "*": "minecraft:mud_brick_slab[=]",
 >     "type=double": "minecraft:dirt"
@@ -155,14 +155,11 @@ This folder contains a file for each new item type.
 JSON format (`*` = required):
 ```lua
 {
-  "archetype"*: string - The archetype of this item.
-    The archetype determines which properties this item has,
-        and inherits all the effects of that type of item.
-      The possible archetypes can be found here:
-        https://github.com/FiddleMC/Fiddle/wiki/Archetypes#Items
-    The possible archetypes are:
-      - "minecraft:block"
-          An item form of a block with the same namespaced key.
+  "base"*: string - The base of this item.
+    The base determines which properties this item has,
+        and inherits some common effects of all items with that base.
+      The possible bases can be found here:
+        https://github.com/FiddleMC/Fiddle/wiki/Bases#Items
 }
 ```
 
@@ -171,7 +168,7 @@ JSON format (`*` = required):
 `extensions/willows/items/willow_log.json`:
 > ```json
 > {
->   "archetype": "minecraft:block"
+>   "base": "minecraft:block"
 > }
 > ```
 
