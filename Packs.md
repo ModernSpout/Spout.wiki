@@ -1,11 +1,11 @@
 New content is added to Fiddle with **packs**.
 
-### Adding packs
+# Adding packs
 
 Packs can be placed into the `fiddle_packs` folder in the server root.
 A Fiddle pack is an archive file (`.rar` or `.zip`), for example: `fiddle_packs/Willows.rar`.
 
-### Making packs
+# Making packs
 
 To make adding content as easy as possible, packs follow the same format as a vanilla [resource](https://minecraft.fandom.com/wiki/Resource_pack) or [data pack](https://minecraft.fandom.com/wiki/Data_pack).
 Fiddle packs allow you to add new block states, textures and models (like a resource pack) and crafting recipes, tags and more (like a data pack).
@@ -71,13 +71,36 @@ JSON format (`*` = required):
 {
   "archetype"*: string - The archetype of this block.
       The archetype determines which block states this block has,
-      and inherits all the effects of the archetype.
-      > For example, if you use the "rotated_pillar_block" archetype,
+        and inherits all the effects of that type of block.
+      For example, if you use the "minecraft:rotated_pillar_block" archetype,
         the block will have 3 block states (one per axis),
         and these will be placed correctly based on the block face that a player clicks.
-      The possible archetypes are:
-        - "block"
-            The most basic type of block: a cube with only 1 block state.
+      The possible archetypes can be found here:
+        https://github.com/FiddleMC/Fiddle/wiki/Archetypes#Blocks
+  "closest_vanilla_equivalent"*: "<vanilla block>[<block state>]" or {
+    "<block state filter>": "<vanilla block>[<block state>]",
+    ...
+  } - The closest vanilla equivalent for this block's states,
+        in terms of look and feel.
+      For every state of this block, the closest vanilla equivalent
+        must have exactly the same collision box
+        (i.e. every block state of stairs should have another stairs'
+        similar state as a vanilla equivalent).
+      The hitbox (where you can aim to click a block) can be different,
+        but should be the same whenever possible
+        (i.e. choosing 'minecraft:oak_sapling', which has a large hitbox,
+        for a small flower is allowed, but just annoying).
+      If it is a string with the format "<vanilla block>[=]",
+        for example "minecraft:oak_stairs[=]",
+        the closest vanilla equivalent for each block state will be set
+        to the corresponding block state in the vanilla block.
+      If it is a string with a specific block state ("<vanilla block>[<block state>]")
+        (or no block state for blocks without any states), for example
+        "minecraft:barrel[facing=up,open=true]" or "minecraft:magma_block"
+      If it is a single string with a vanilla block and block state
+        ("<vanilla block>[<block state>]"), the closest vanilla equivalent for each
+        block state will be that single block state.
+      If it is
 }
 ```
 
@@ -86,7 +109,42 @@ JSON format (`*` = required):
 `extensions/willows/blocks/willow_log.json`:
 > ```json
 > {
->   "archetype": "rotated_pillar_block"
+>   "archetype": "minecraft:rotated_pillar_block",
+>   "closest_vanilla_equivalent": {
+>     "*": "minecraft:oak_log[=]"
+>   }
+> }
+> ```
+
+or shorter:
+> ```json
+> {
+>   "archetype": "minecraft:rotated_pillar_block",
+>   "closest_vanilla_equivalent": "minecraft:oak_log[=]"
+> }
+> ```
+
+`extensions/dirt_shapes/blocks/dirt_slab.json`:
+> ```json
+> {
+>   "archetype": "minecraft:slab_block",
+>   "closest_vanilla_equivalent": {
+>     "type=bottom,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
+>     "type=bottom,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
+>     "type=top,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
+>     "type=top,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
+>     "type=double,waterlogged=false": "minecraft:dirt",
+>     "type=double,waterlogged=true": "minecraft:dirt",
+>   }
+> }
+or shorter (use `*` and `=` first, then override the cases where `type=double`):
+> ```json
+> {
+>   "archetype": "minecraft:slab_block",
+>   "closest_vanilla_equivalent": {
+>     "*": "minecraft:mud_brick_slab[=]",
+>     "type=double": "minecraft:dirt"
+>   }
 > }
 > ```
 
@@ -98,10 +156,12 @@ JSON format (`*` = required):
 ```lua
 {
   "archetype"*: string - The archetype of this item.
-    The archetype determines which properties this item has, and how those properties work.
-    Basically, by choosing an archetype,
+    The archetype determines which properties this item has,
+        and inherits all the effects of that type of item.
+      The possible archetypes can be found here:
+        https://github.com/FiddleMC/Fiddle/wiki/Archetypes#Items
     The possible archetypes are:
-      - "block"
+      - "minecraft:block"
           An item form of a block with the same namespaced key.
 }
 ```
@@ -111,7 +171,7 @@ JSON format (`*` = required):
 `extensions/willows/items/willow_log.json`:
 > ```json
 > {
->   "archetype": "block"
+>   "archetype": "minecraft:block"
 > }
 > ```
 
