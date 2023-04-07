@@ -118,7 +118,7 @@ A sapling, from which a type of tree can grow.
 #### <img src="images/blocks/Poppy_JE8_BE2.webp" height="32px"> `minecraft:flower`
 
 A small flower.
-This type only has 1 block state.
+This base only has 1 block state.
 
 [Block states](https://minecraft.fandom.com/wiki/Block_states#Saplings)
 
@@ -138,7 +138,7 @@ A fire block that can be attached to a block below or on the side, and that burn
 #### <img src="images/blocks/Soul_Fire_JE1.webp" height="32px"> `minecraft:soul_fire`
 
 A fire block that can be attached to a block below.
-This type only has 1 block state.
+This base only has 1 block state.
 
 *Example:* `minecraft:soul_fire`
 
@@ -187,14 +187,14 @@ A hanging sign attached to the side of a block.
 #### <img src="images/blocks/Block_of_Amethyst_JE3_BE1.webp" height="32px"> `minecraft:amethyst`
 
 The same as `minecraft:block`, but plays an amethyst sound when hit by a projectile.
-This type only has 1 block state.
+This base only has 1 block state.
 
 *Example:* `minecraft:amethyst_block`
 
 #### <img src="images/blocks/Budding_Amethyst_JE3_BE1.webp" height="32px"> `minecraft:budding_amethyst`
 
 The same as `minecraft:amethyst_block`, but randomly grows amethyst clusters over time.
-This type only has 1 block state.
+This base only has 1 block state.
 
 *Example:* `minecraft:budding_amethyst`
 
