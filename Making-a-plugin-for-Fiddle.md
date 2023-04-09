@@ -24,7 +24,7 @@ Material willowLog = Material.matchMaterial("willows:willow_log");
 
 ## Comparisons
 
-Some of your pack's blocks or items may have been [replaced](/Replacements.md).
+Some of your pack's blocks or items may have been [replaced](https://github.com/FiddleMC/Fiddle/wiki/Replacements).
 Therefore, you must never compared namespaced keys of `Material` instances, but instead compare the `Material` instances directly.
 
 ❌ Do not do this:

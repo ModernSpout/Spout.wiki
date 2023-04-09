@@ -8,7 +8,7 @@ Fiddle will load every `.rar` file, `.zip` file or folder that is in the `fiddle
 Additionally, you can also embed a Fiddle pack inside a Bukkit plugin.
 Just place the Fiddle pack files directly into the plugin `.jar` file, and add the plugin to the `plugins` folder as usual.
 
-*Also see:* [Making a plugin for Fiddle](/Making-a-plugin-for-Fiddle.md)
+*Also see:* [Making a plugin for Fiddle](https://github.com/FiddleMC/Fiddle/wiki/Making-a-plugin-for-Fiddle)
 
 # Namespace
 
@@ -22,4 +22,4 @@ Also, all file folders are in a namespace folder (for example the folder `assets
 To make adding content as easy as possible, packs follow the same format as a vanilla [resource](https://minecraft.fandom.com/wiki/Resource_pack) or [data pack](https://minecraft.fandom.com/wiki/Data_pack).
 Fiddle packs allow you to add new block states, textures and models (like a resource pack) and crafting recipes, tags and more (like a data pack).
 
-## [🠦 Pack format](/Pack-format.md)
+## [🠦 Pack format](https://github.com/FiddleMC/Fiddle/wiki/Pack-format)
