@@ -5,7 +5,7 @@ A pack contains 4 top-level elements:
   Adds new blocks and items
 * `assets` folder (same as [resource packs](https://minecraft.fandom.com/wiki/Resource_pack))\
   Adds visual information (textures, models and block states)
-* `data` folder (same as data packs)\
+* `data` folder (same as [data packs](https://minecraft.fandom.com/wiki/Data_pack))\
   Adds technical information (crafting recipes, tags and more)
 
 # <img src="images/json.png" height="32px"> `pack.mcmeta`
@@ -211,7 +211,7 @@ JSON format (`*` = required):
 
 # <img src="images/folder.png" height="32px"> `assets`
 
-This folder contains some of the same subfolders as the `assets` folder in resource packs.
+This folder contains some of the same subfolders as the `assets` folder in [resource packs](https://minecraft.fandom.com/wiki/Resource_pack).
 The top-level subfolders have a namespace as name (for example `assets/minecraft` for vanilla resources, or `assets/willows` for resources for a pack named Willows).
 
 * [`<namespace>/blockstates`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_states)
@@ -283,7 +283,7 @@ The top-level subfolders have a namespace as name (for example `assets/minecraft
 
 # <img src="images/folder.png" height="32px"> `data`
 
-This folder contains some of the same subfolders as the `data` folder in data packs.
+This folder contains some of the same subfolders as the `data` folder in [data packs](https://minecraft.fandom.com/wiki/Data_pack).
 The top-level subfolders have a namespace as name (for example `data/willows` for resources for a pack named Willows).
 
 * [`data/<namespace>/recipes`](https://minecraft.fandom.com/wiki/Recipe#JSON_format)
