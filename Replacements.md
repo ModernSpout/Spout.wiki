@@ -71,7 +71,7 @@ For example, if on a server, `masonry:tuff_stairs` is replaced by `more_stairs:t
 
 ## Plugins
 
-Plugins will work as normal, provided that they [compare `Material` instances directly](https://github.com/FiddleMC/Fiddle/wiki/Making-a-plugin-for-Fiddle#comparisons).
+Plugins will work as normal, provided that they [compare `Material` instances directly](https://github.com/FiddleMC/Fiddle/wiki/Plugin-compatibility#comparisons).
 
 #### Mechanism
 

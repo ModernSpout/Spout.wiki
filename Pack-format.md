@@ -24,6 +24,7 @@ JSON format (`*` = required):
            The unique id should never be changed.
            The unique id helps a server know, even when the display name
             of your pack changes, that it is still the same pack.
+           This id is also used to configure which packs a pack depends on (see below).
     "display_name"*: string
         ↳  A nice human-readable name of the pack.
     "version": string
@@ -47,11 +48,20 @@ JSON format (`*` = required):
     "website": string
         ↳  A website for this pack
             (or the author's website, or a page where the pack is posted).
+    "dependencies": {
+        ↳  Dependencies that this entire pack needs.
+           If one of the dependencies is missing, this pack will not be loaded.
+
+        "packs": [ string ]
+            ↳  A list containing the uuid (see above) of each other pack that this pack depends on.
+    }
   }
 }
 ```
 
-#### Example
+#### Examples
+
+`pack.mcmeta` in `Willows.zip`:
 
 > ```json
 > {
@@ -76,7 +86,27 @@ JSON format (`*` = required):
 > }
 > ```
 
-*Note:* There is one invalid character in the above UUID, so that you can't accidentally copy it and then forget to change it. You must generate a new UUID for your pack, for example by copying the UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
+`pack.mcmeta` in `FortuneTelling.zip`:
+
+> ```json
+> {
+>   "pack": {
+>     "fiddle_pack_format": 1,
+>     "uuid": "cd4a9e04-9dcc-423e-8f01-b9407h58b89c",
+>     "display_name": "Fortune Telling",
+>     "version": "1.3.1",
+>     "description": "Adds fortune telling using crystal balls",
+>     "authors": [ "Martijn Muijsers" ],
+>     "dependencies": {
+>       "items": [
+>         "crystals:crystal"
+>        ]
+>     }
+>   }
+> }
+> ```
+
+*Note:* There is one invalid character in the above UUIDs, so that you can't accidentally copy them and then forget to change it. You must generate a new UUID for your pack, for example by copying the UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
 
 # <img src="images/folder.png" height="32px"> `fiddle`
 
