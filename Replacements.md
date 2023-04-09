@@ -13,20 +13,22 @@ To avoid having multiple versions of the same item, while still making it possib
 In the global configuration (`config/fiddle-global.yml`) there is a setting `replacements` with a subsetting 'materials', which initially is empty:
 ```yaml
 replacements:
-  materials: []
+  global:
+    materials: []
 ```
 
-Here is an example where 1 duplicate version of `tuff_stairs` and 2 duplicate versions of `copper_nugget` are replaced:
+Here is an example where 1 duplicate version of `tuff_stairs` and 2 duplicate versions of `copper_nugget` (one of which is called `copper_shard` in its pack) are replaced:
 
 ```yaml
 replacements:
-  materials:
+  global:
+    materials:
     - replace:
-        - masonry:tuff_stairs
+      - masonry:tuff_stairs
       by: more_stairs:tuff_stairs
     - replace:
-        - all_the_nuggets:copper_nugget
-        - copper_craziness:copper_nugget
+      - all_the_nuggets:copper_nugget
+      - copper_craziness:copper_shard
       by: metal_construction:copper_nugget
 ```
 
@@ -34,32 +36,32 @@ There is always one final version to use, given in `by`.
 Every other version, given in the list `replace`, will be replaced by the version in `by`.
 
 <div align="center">
-    <table>
-        <tr>
-            <td>
+  <table>
+    <tr>
+      <td>
+        <div align="center">
+          <table>
+            <tr>
+              <td>
                 <h1>❗</h1>
-            </td>
-            <td>
+              </td>
+              <td>
                 <b>You cannot replace blocks/items that already exist in the world</b>
-            </td>
-        </tr>
-    </table>
-</div>
-
-<div align="center">
-    <table>
-        <tr>
-            <td>
-                If you ever started the server with some block or item, then it may have been saved into the world or into plugin data.
-                <br>
-                Currently, it is not possible to load the world data without having those blocks and items registered with their own namespaced key. Therefore, you can not put the namespaced key of those blocks or items (that may already exist in the world data) into a <code>replace</code> list.
-                <br><br>
-                That means, that if you want to replace a version of a block or item, you <b>have to</b> put it in a <code>replace</code> <b>before</b> you ever start the server and confirm that you want to add them.
-                <br>
-                Once you have started the server and confirmed that you want to add a block/item, that block/item can not be replaced anymore.
-            </td>
-        </tr>
-    </table>
+              </td>
+            </tr>
+          </table>
+        </div>
+        If you ever started the server with some block or item, then it may have been saved into the world or into plugin data.
+        <br>
+        Currently, it is not possible to load the world data without having those blocks and items registered with their own namespaced key.
+        Therefore, you can not put the namespaced key of those blocks or items (that may already exist in the world data) into a <code>replace</code> list.
+        <br><br>
+        That means, that if you want to replace a version of a block or item, you <b>have to</b> put it in a <code>replace</code> <b>before</b> you ever start the server and confirm that you want to add them.
+        <br>
+        Once you have started the server and confirmed that you want to add a block/item, that block/item can not be replaced anymore.
+      </td>
+    </tr>
+  </table>
 </div>
 
 # Effects

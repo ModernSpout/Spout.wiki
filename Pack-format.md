@@ -10,54 +10,114 @@ A pack contains 4 top-level elements:
 
 # <img src="images/json.png" height="32px"> `pack.mcmeta`
 
-JSON format (`*` = required):
-```lua
-{
-  "pack"*: {
-    "fiddle_pack_format"*: string
-        ↳  The format of the pack. This must be 1.
-           This is NOT related to the pack_format in resource and data packs.
-    "uuid"*: string
-        ↳  A unique id for this pack.
-           This must be a UUID.
-           To get a random UUID, simply open: https://www.uuidgenerator.net/
-           The unique id should never be changed.
-           The unique id helps a server know, even when the display name
-            of your pack changes, that it is still the same pack.
-           This id is also used to configure which packs a pack depends on (see below).
-    "display_name"*: string
-        ↳  A nice human-readable name of the pack.
-    "version": string
-        ↳  The version of your pack.
-           You should update this for each new release of the pack, if it has changes.
-           A good version example would be "1.3" or "1.0.1"
-    "description": string
-        ↳  A nice human-readable description of the pack.
-    "authors": [ string ]
-        ↳  The main authors of this pack.
-    "credits": [
-        ↳  Contributors to this pack (pixel artists etc.)
-        
-      {
-        "name": string
-            ↳  Name of the contributor.
-        "role": string
-            ↳  Role of the contributor (e.g. "Pixel artist").
-      }
-    ],
-    "website": string
-        ↳  A website for this pack
-            (or the author's website, or a page where the pack is posted).
-    "dependencies": {
-        ↳  Dependencies that this entire pack needs.
-           If one of the dependencies is missing, this pack will not be loaded.
+JSON format (* = required):
 
-        "packs": [ string ]
-            ↳  A list containing the uuid (see above) of each other pack that this pack depends on.
-    }
-  }
-}
-```
+<table>
+  <tr>
+    <td>
+      <b><code>pack</code>*</b><br><i>object</i>
+      <table>
+        <tr>
+          <td>
+            <b><code>fiddle_pack_format</code>*</b><br><i>string</i>
+          </td>
+          <td>
+            The format of the pack
+            <br><br>
+            This must be 1.
+            <br>
+            This is <i>not</i> related to the pack_format in resource and data packs.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>uuid</code>*</b><br><i>string</i>
+          </td>
+          <td>
+            A unique id for this pack
+            <br><br>
+            This must be a UUID.
+            <br>
+            To generate a random UUID, simply open: <a href="https://www.uuidgenerator.net/">www.uuidgenerator.net</a>
+            <br><br>
+            The unique id should never be changed.
+            <br>
+            The unique id helps a server know, even when the display name of your pack changes, that it is still the same pack.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>display_name</code>*</b><br><i>string</i>
+          </td>
+          <td>
+            A nice human-readable name of the pack
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>version</code></b><br><i>string</i>
+          </td>
+          <td>
+            The version of your pack
+            <br><br>
+            You should update this for each new release of the pack, if it has changes.
+            <br>
+            A good version example would be <code>"1.3"</code> or <code>"1.9.2"</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>description</code></b><br><i>string</i>
+          </td>
+          <td>
+            A nice human-readable description of the pack
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>authors</code></b><br><i>[ string ]</i>
+          </td>
+          <td>
+            The main authors of this pack
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <b><code>credits</code></b><br><i>[ object ]</i>
+            <br><br>
+            Contributors to this pack (pixel artists etc.)
+            <table>
+              <tr>
+                <td>
+                  <b><code>name</code>*</b><br><i>string</i>
+                </td>
+                <td>
+                  Name of the contributor
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <b><code>role</code></b><br><i>string</i>
+                </td>
+                <td>
+                  Role of the contributor (e.g. <code>"Pixel artist"</code>)
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>website</code></b><br><i>string</i>
+          </td>
+          <td>
+            A website for this pack (or the author's website, or a page where the pack is posted)
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
 
 #### Examples
 
@@ -86,27 +146,7 @@ JSON format (`*` = required):
 > }
 > ```
 
-`pack.mcmeta` in `FortuneTelling.zip`:
-
-> ```json
-> {
->   "pack": {
->     "fiddle_pack_format": 1,
->     "uuid": "cd4a9e04-9dcc-423e-8f01-b9407h58b89c",
->     "display_name": "Fortune Telling",
->     "version": "1.3.1",
->     "description": "Adds fortune telling using crystal balls",
->     "authors": [ "Martijn Muijsers" ],
->     "dependencies": {
->       "items": [
->         "crystals:crystal"
->        ]
->     }
->   }
-> }
-> ```
-
-*Note:* There is one invalid character in the above UUIDs, so that you can't accidentally copy them and then forget to change it. You must generate a new UUID for your pack, for example by copying the UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
+*Note:* There is one invalid character in the above UUID, so that you can't accidentally copy it and then forget to change it. You must generate a new UUID for your pack, for example by copying the UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
 
 # <img src="images/folder.png" height="32px"> `fiddle`
 
