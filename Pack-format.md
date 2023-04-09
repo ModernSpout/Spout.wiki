@@ -157,19 +157,28 @@ For each namespace, it can contain two folders: `blocks` and `items`.
 
 This folder contains a file for each new block type.
 
-JSON format (`*` = required):
+JSON format (* = required):
+
+<table>
+  <tr>
+    <td>
+      <b><code>base</code>*</b><br><i>string</i>
+    </td>
+    <td>
+      The base of this block
+      <blockquote>
+      The base determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
+      <br>
+      <i>For example</i>, if you use the <code>"minecraft:base/block/rotated_pillar"</code> base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
+      <br><br>
+      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#blocks">here</a>.
+      </blockquote>
+    </td>
+  </tr>
+</table>
 
 ```lua
 {
-  "base"*: string
-      ↳  The base of this block.
-         The base determines which block states this block has (including their collision boxes),
-          and inherits some common effects of all blocks with that base.
-         For example, if you use the "minecraft:base/block/rotated_pillar" base,
-          the block will have 3 block states (one per axis),
-          and these will be placed correctly based on the block face that a player clicks.
-         The possible bases can be found here:
-          https://github.com/FiddleMC/Fiddle/wiki/Bases#blocks
   "closest_vanilla_equivalent": "<vanilla block>[<block state>]" or {
       ↳  The closest vanilla equivalent for this block's states,
           in terms of look and feel.
