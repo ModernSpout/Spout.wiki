@@ -165,14 +165,15 @@ JSON format (* = required):
       <b><code>base</code>*</b><br><i>string</i>
     </td>
     <td>
-      The base of this block
-      <blockquote>
+      <details>
+      <summary>The base of this block</summary>
+      <br>
       The base determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
       <br>
       <i>For example</i>, if you use the <code>"minecraft:base/block/rotated_pillar"</code> base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
       <br><br>
       The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#blocks">here</a>.
-      </blockquote>
+      </details>
     </td>
   </tr>
 </table>
