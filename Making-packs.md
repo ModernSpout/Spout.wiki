@@ -9,9 +9,9 @@ Additionally, you can also write a Bukkit plugin around your Fiddle pack.
 This allows you to adds custom mechanics to your new blocks and items.
 
 *Examples*:
-* An economy plugin that gives a player money when they mine a custom ruby ore.
-* A plugin that spawns a witch when a player breaks a cursed diamond ore.
-* A plugin that shoots a fireball when a player swings a new magic wand.
+* Code for a *Hidden Curses* plugin that spawns a witch when a player breaks a cursed diamond ore.
+* Code for a magic plugin that shoots a fireball when a player swings a new magic wand item.
+* A plugin that allows players to build Warp Obelisks and craft Warp Pearls for an in-world commandless experience.
 
 Just place the Fiddle pack files directly into the plugin `.jar` file, and add the plugin to the `plugins` folder as usual.
 

@@ -1,14 +1,18 @@
-A pack contains 4 top-level elements:
-* `pack.mcmeta`\
-  Contains information about the pack (name, description)
-* `fiddle` folder\
-  Adds new blocks and items
-* `assets` folder (same as [resource packs](https://minecraft.fandom.com/wiki/Resource_pack))\
-  Adds visual information (textures, models and block states)
-* `data` folder (same as [data packs](https://minecraft.fandom.com/wiki/Data_pack))\
-  Adds technical information (crafting recipes, tags and more)
+# Structure
 
-# <img src="images/json.png" height="32px"> `pack.mcmeta`
+A pack contains:
+* `pack.mcmeta`
+* `fiddle` folder\
+  &nbsp;&nbsp;&nbsp;&nbsp;(Fiddle-specific, such as where you can define new blocks and items)
+* `assets` folder\
+  &nbsp;&nbsp;&nbsp;&nbsp;(same as [resource packs](https://minecraft.fandom.com/wiki/Resource_pack))
+* `data` folder\
+  &nbsp;&nbsp;&nbsp;&nbsp;(same as [data packs](https://minecraft.fandom.com/wiki/Data_pack))
+
+<details>
+<summary><h2><img src="images/json.png" height="32px"> <code>pack.mcmeta</code></h2></summary>
+
+This file contains information about the pack.
 
 JSON format (* = required):
 
@@ -148,12 +152,16 @@ JSON format (* = required):
 
 *Note:* There is one invalid character in the above UUID, so that you can't accidentally copy it and then forget to change it. You must generate a new UUID for your pack, for example by copying the UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
 
-# <img src="images/folder.png" height="32px"> `fiddle`
+</details>
 
-This folder contains the definitions of new blocks and items.
+<details>
+<summary><h2><img src="images/folder.png" height="32px"> <code>fiddle</code></h2></summary>
+
+This folder contains Fiddle-specific specifications, such as new blocks and items.
 For each namespace, it can contain two folders: `blocks` and `items`.
 
-## <img src="images/folder.png" height="16px"> `fiddle/<namespace>/blocks`
+<details>
+<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/blocks</code></h3></summary>
 
 This folder contains a file for each new block type.
 
@@ -177,6 +185,8 @@ JSON format (* = required):
     </td>
   </tr>
 </table>
+
+<!--- not sure about this yet
 
 ```lua
 {
@@ -213,6 +223,8 @@ JSON format (* = required):
   }   
 }
 ```
+
+-->
 
 #### Examples
 
@@ -264,21 +276,32 @@ JSON format (* = required):
   > }
   > ```
 
-## <img src="images/folder.png" height="16px"> `fiddle/<namespace>/items`
+</details>
+
+<details>
+<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/items</code></h3></summary>
 
 This folder contains a file for each new item type.
 
 JSON format (`*` = required):
-```lua
-{
-  "base"*: string
-      ↳  The base of this item.
-         The base determines which properties this item has,
-          and inherits some common effects of all items with that base.
-         The possible bases can be found here:
-          https://github.com/FiddleMC/Fiddle/wiki/Bases#items
-}
-```
+
+<table>
+  <tr>
+    <td>
+      <b><code>base</code>*</b><br><i>string</i>
+    </td>
+    <td>
+      <details>
+      <summary>The base of this item</summary>
+      <br>
+      The base determines which properties this item has,
+      and inherits some common effects of all items with that base.
+      <br><br>
+      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#items">here</a>.
+      </details>
+    </td>
+  </tr>
+</table>
 
 #### Examples
 
@@ -289,18 +312,27 @@ JSON format (`*` = required):
 > }
 > ```
 
-# <img src="images/folder.png" height="32px"> `assets`
+</details>
 
-This folder contains some of the same subfolders as the `assets` folder in [resource packs](https://minecraft.fandom.com/wiki/Resource_pack).
+</details>
+
+<details>
+<summary><h2><img src="images/folder.png" height="32px"> <code>assets</code></h2></summary>
+
+This folder is identical to the `assets` folder in [resource packs](https://minecraft.fandom.com/wiki/Resource_pack).\
+Amongst others, it contains block states, models and textures.
+
 The top-level subfolders have a namespace as name (for example `assets/minecraft` for vanilla resources, or `assets/willows` for resources for a pack named Willows).
 
-* [`<namespace>/blockstates`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_states)
-* [`<namespace>/models/block`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_models)
-* [`<namespace>/models/item`](https://minecraft.fandom.com/wiki/Tutorials/Models#Item_models)
-* [`<namespace>/textures/<type>`](https://minecraft.fandom.com/wiki/Resource_pack#Textures)
-* [`<namespace>/lang`](https://minecraft.fandom.com/wiki/Resource_pack#Language)
+Wiki pages for subfolders:
+* [`blockstates`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_states)
+* [`models/block`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_models)
+* [`models/item`](https://minecraft.fandom.com/wiki/Tutorials/Models#Item_models)
+* [`textures/<type>`](https://minecraft.fandom.com/wiki/Resource_pack#Textures)
+* [`lang`](https://minecraft.fandom.com/wiki/Resource_pack#Language)
 
-#### Examples
+<details>
+<summary><h4>Examples</h4></summary>
 
 `assets/willows/blockstates/willow_log.json`
 (based on `assets/minecraft/blockstates/oak_log.json`):
@@ -361,16 +393,25 @@ The top-level subfolders have a namespace as name (for example `assets/minecraft
 > }
 > ```
 
-# <img src="images/folder.png" height="32px"> `data`
+</details>
 
-This folder contains some of the same subfolders as the `data` folder in [data packs](https://minecraft.fandom.com/wiki/Data_pack).
+</details>
+
+<details>
+<summary><h2><img src="images/folder.png" height="32px"> <code>data</code></h2></summary>
+
+This folder is identical to the `data` folder in [data packs](https://minecraft.fandom.com/wiki/Data_pack).\
+Amongst others, it contains crafting recipes, loot tables and tags.
+
 The top-level subfolders have a namespace as name (for example `data/willows` for resources for a pack named Willows).
 
-* [`data/<namespace>/recipes`](https://minecraft.fandom.com/wiki/Recipe#JSON_format)
-* [`data/<namespace>/tags/<type>`](https://minecraft.fandom.com/wiki/Tag#JSON_format)
-* [`data/<namespace>/loot_tables/<type>`](https://minecraft.fandom.com/wiki/Loot_table)
+Wiki pages for subfolders:
+* [`recipes`](https://minecraft.fandom.com/wiki/Recipe#JSON_format)
+* [`tags/<type>`](https://minecraft.fandom.com/wiki/Tag#JSON_format)
+* [`loot_tables/<type>`](https://minecraft.fandom.com/wiki/Loot_table)
 
-#### Examples
+<details>
+<summary><h4>Examples</h4></summary>
 
 `data/willows/recipes/willow_planks.json`
 (based on `data/minecraft/recipes/oak_planks.json`):
@@ -457,3 +498,148 @@ The top-level subfolders have a namespace as name (for example `data/willows` fo
 >   ]
 > }
 > ```
+
+</details>
+
+</details>
+
+<!--- not finished design yet
+# Templates
+
+Making resource packs and data packs typically involves a lot of copy-pasting.
+To avoid this and make creating packs a lot easier, Fiddle adds the ability to use templates.
+
+A template is a piece of JSON, that can have some open variables.
+You can then re-use this piece of JSON anywhere else, each time with different values for the variables.
+
+## Using a template
+
+
+
+## Usage
+
+In a JSON template (which is just another regular `.json` file), any value can be replaced with a [JSONPath](https://github.com/json-path/JsonPath) expression. 
+
+Instead of
+```
+"some_key": "Willow Log"
+```
+you can also write
+```json
+"some_key": "$.block_name"
+```
+
+TODO can also use in keys, and with some complex
+
+"@$<arbitrary text>": {
+  "key": {
+    "@template": "..."
+    ...
+  },
+  "value": ...
+}
+
+if a template is needed in a key
+
+Any key that actually starts with "@" needs to start with "\\\\@", any key/value that actually starts with "\$" needs to start with "\\\\$"
+
+This makes the value for the key `some_key` equal to the variable at the .
+
+For example, in this template \
+`assets/example/blockstates/rotating_pillar_template.json`
+(based on `assets/minecraft/blockstates/oak_log.json`):
+> ```json
+> {
+>   "variants": {
+>     "axis=x": {
+>       "^model": "$.horizontal_model",
+>       "x": 90,
+>       "y": 90
+>     },
+>     "axis=y": {
+>       "^model": "$.vertical_model",
+>     },
+>     "axis=z": {
+>       "^model": "$.horizontal_model",
+>       "x": 90
+>     }
+>   }
+> }
+> ```
+
+The values of `"model"` are dynamic: they can be set per usage of the template.
+
+Now we can write the earlier given example of  as:
+Another JSON file `assets/willows/blockstates/willow_log.json` can use the template as follows:
+> ```json
+> {
+>   "@template": "example:assets/blockstates/rotating_pillar_template",
+>   "vertical_model": "willows:block/willow_log",
+>   "horizontal_model": "willows:block/willow_log_horizontal"
+> }
+> ```
+
+An object with an `"@template"` key is always replaced by that template (by the name `<namespace>:<path without namespace without .json>`), with JSONPath expressions in the template evaluated on rest of the object itself.
+
+So, in the example above, the template would be filled by evaluating the JSONPath expressions on
+```json
+{
+  "vertical_model": "willows:block/willow_log",
+  "horizontal_model": "willows:block/willow_log_horizontal"
+}
+```
+
+## Included
+
+Many templates are already included with Fiddle.
+They will help you define new blocks, items, models, crafting recipes and more much faster.
+You can find them in the [GitHub repository `templates` folder](https://github.com/FiddleMC/Fiddle/tree/ver/1.19.4/templates).
+
+## Built-in
+
+There are also some templates you can use that do not have a `.json` file anywhere.
+These are templates that are not really templates, but rather built-in functions that you can use in your JSON.
+Templates just provide an easy way for you to use them.
+
+These are the built-in templates:
+
+#### `fiddle:builtin/join_to_string`
+
+This template accepts one parameter `items`, which must be an array.
+It returns a string, which is all items in `items` joined to a string, in order.
+Each item in `items` must be a primitive value (i.e. not an object or array).
+
+For example:
+```json
+{
+  "block.willows.willow_log": {
+    "@template": "fiddle:builtin/join_to_string",
+    "items": [
+      "$.willow_display_name"
+      "$."
+    ]
+  }
+}
+```
+`assets/willows/lang/en_us.json`
+(based on `assets/minecraft/lang/en_us.json`):
+> ```json
+> {
+>   "block.willows.willow_basket": "Willow Basket",
+>   "block.willows.willow_log": "Willow Log",
+>   "block.willows.willow_planks": "Willow Planks",
+>   "block.willows.willow_sapling": "Willow Sapling",
+>   "block.willows.willow_wood": "Willow Wood",
+>   "block.willows.stripped_willow_log": "Stripped Willow Log",
+>   "block.willows.stripped_willow_wood": "Stripped Willow Wood",
+>   "item.willows.willow_twig_bundle": "Willow Twig Bundle"
+> }
+> ```
+
+
+#### `fiddle:builtin/blockstate_to_item_model`
+
+This template returns a reference to an item model that is created for the blockstate referenced in the `blockstate` parameter.
+
+For example
+-->

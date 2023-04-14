@@ -1,12 +1,21 @@
-All Bukkit plugins that work with 1.13+ namespaced keys (instead of old Bukkit enum names) already work with all new blocks and items in Fiddle.
+Bukkit plugins that use 1.13+ namespaced keys (instead of Bukkit names) already work with all new blocks and items in Fiddle!
 
-# Material
+# Backwards compatibility
+
+As a server owner, if you have plugins that rely on using Bukkit names, you can choose to use *backwards plugin compatibility mode*.
+
+In this mode, all namespaced keys are placed into the `minecraft:` namespace and given the same Bukkit name.
+For example, `masonry:white_bricks` will be automatically replaced by `minecraft:fiddle_masonry_white_bricks`, and have the Bukkit name `FIDDLE_MASONRY_WHITE_BRICKS`.
+
+Using backwards compatibility mode is **permanent** and must be enabled in `fiddle.txt` **before** the first time the server starts.
+
+# How to write compatible code
 
 You can get and use all custom blocks and items with the regular Bukkit API.
 
-### Getting a custom Material
+### Get a custom Material
 
-✔️ Getting a custom `Material` instance using its namespaced key:
+✔️ To get a custom `Material`, use its namespaced key:
 ```java
 Material willowLog = Material.matchMaterial("willows:willow_log");
 ```
@@ -15,9 +24,7 @@ Material willowLog = Material.matchMaterial("willows:willow_log");
 
 ❌ Do not use `Material.valueOf(...)`
 
-Custom blocks and items are included in `Material.values()`.
-
-### Saving to a database or file
+### Save to a database or file
 
 ✔️ Use `material.getKey().toString()`
 
@@ -28,7 +35,7 @@ Custom blocks and items are included in `Material.values()`.
 
 ### Comparisons
 
-Some of your pack's blocks or items may have been [replaced](https://github.com/FiddleMC/Fiddle/wiki/Replacements).
+Some of your pack's blocks or items may have been [aliased](https://github.com/FiddleMC/Fiddle/wiki/Aliases).
 Therefore, you must never compared namespaced keys of `Material` instances, but instead compare the `Material` instances directly.
 
 ❌ Do not do this:
