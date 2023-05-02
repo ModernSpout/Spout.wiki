@@ -1,7 +1,8 @@
 # Structure
 
 A pack contains:
-* `pack.mcmeta`
+* `fiddle_pack.json`
+  &nbsp;&nbsp;&nbsp;&nbsp;(Properties of the pack)
 * `fiddle` folder\
   &nbsp;&nbsp;&nbsp;&nbsp;(Fiddle-specific, such as where you can define new blocks and items)
 * `assets` folder\
@@ -10,9 +11,10 @@ A pack contains:
   &nbsp;&nbsp;&nbsp;&nbsp;(same as [data packs](https://minecraft.fandom.com/wiki/Data_pack))
 
 <details>
-<summary><h2><img src="images/json.png" height="32px"> <code>pack.mcmeta</code></h2></summary>
+<summary><h2><img src="images/json.png" height="32px"> <code>fiddle_pack.json</code></h2></summary>
 
 This file contains information about the pack.
+This is similar to (but not the same as!) the `pack.mcmeta` file in resource and data packs.
 
 JSON format (* = required):
 
@@ -23,14 +25,14 @@ JSON format (* = required):
       <table>
         <tr>
           <td>
-            <b><code>fiddle_pack_format</code>*</b><br><i>string</i>
+            <b><code>format</code>*</b><br><i>string</i>
           </td>
           <td>
             The format of the pack
             <br><br>
             This must be 1.
             <br>
-            This is <i>not</i> related to the pack_format in resource and data packs.
+            This is <i>not</i> the same number as the <code>pack_format</code> in resource and data packs.
           </td>
         </tr>
         <tr>
@@ -125,12 +127,12 @@ JSON format (* = required):
 
 #### Examples
 
-`pack.mcmeta` in `Willows.zip`:
+`fiddle_pack.json` in `Willows.zip`:
 
 > ```json
 > {
 >   "pack": {
->     "fiddle_pack_format": 1,
+>     "format": 1,
 >     "uuid": "b8f2e967-a4c2-40h6-8b7a-e3b470d23ffb",
 >     "display_name": "Willows",
 >     "version": "1.2",
