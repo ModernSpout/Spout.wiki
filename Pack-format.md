@@ -67,9 +67,11 @@ JSON format (* = required):
           <td>
             The name of the pack to use internally
             <br><br>
-            This can only contain lowercase letters (<code>a-z</code>), digits (<code>0-9</code>) and underscores (<code>_</code>).
+            This is the name of the data pack in the <code>/datapack</code> command.
             <br><br>
-            This is used as the name of the data pack in the <code>/datapack</code> command.
+            It can only contain lowercase letters (<code>a-z</code>), digits (<code>0-9</code>) and underscores (<code>_</code>).
+            <br>
+            For example, a good technical name of a pack called "Glowing Mushrooms" would be <code>"glowing_mushrooms"</code>.
           </td>
         </tr>
         <tr>
