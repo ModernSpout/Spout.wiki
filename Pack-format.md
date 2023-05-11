@@ -61,6 +61,18 @@ JSON format (* = required):
         </tr>
         <tr>
           <td>
+            <b><code>technical_name</code></b><br><i>string</i>
+          </td>
+          <td>
+            The name of the pack to use internally
+            <br><br>
+            This can only contain lowercase letters (<code>a-z</code>), digits (<code>0-9</code>) and underscores (<code>_</code>).
+            <br><br>
+            This is used as the name of the data pack in the <code>/datapack</code> command.
+          </td>
+        </tr>
+        <tr>
+          <td>
             <b><code>version</code></b><br><i>string</i>
           </td>
           <td>
