@@ -7,7 +7,7 @@ As a server owner, if you have plugins that rely on using Bukkit names, you can 
 In this mode, all namespaced keys are placed into the `minecraft:` namespace and given the same Bukkit name.
 For example, `masonry:white_bricks` will be automatically replaced by `minecraft:fiddle_masonry_white_bricks`, and have the Bukkit name `FIDDLE_MASONRY_WHITE_BRICKS`.
 
-Using backwards compatibility mode is **permanent** and must be enabled in `fiddle.txt` **before** the first time the server starts with Fiddle installed.
+Using backwards compatibility mode is **permanent** and must be enabled in `fiddle.txt` **before** the first time the server starts with `modded=true` (in `fiddle.txt`).
 
 # How to write compatible code
 
