@@ -25,7 +25,7 @@ JSON format (* = required):
       <table>
         <tr>
           <td>
-            <b><code>format</code>*</b><br><i>string</i>
+            <b><code>format</code>*</b><br><i>integer</i>
           </td>
           <td>
             The format of the pack
