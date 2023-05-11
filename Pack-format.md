@@ -33,6 +33,7 @@ JSON format (* = required):
             This must be 1.
             <br>
             This is <i>not</i> the same number as the <code>pack_format</code> in resource and data packs.
+            Those numbers are in <code>resource_pack_meta</code> and <code>data_pack_meta</code>.
           </td>
         </tr>
         <tr>
@@ -133,6 +134,80 @@ JSON format (* = required):
             A website for this pack (or the author's website, or a page where the pack is posted)
           </td>
         </tr>
+        <tr>
+          <td colspan="2">
+            <b><code>resource_pack_meta</code>*</b><br><i>object</i>
+            <br><br>
+            The meta for the resource pack data included in this pack
+            <br><br>
+            This is intended to correspond to the <a href="https://minecraft.fandom.com/wiki/Resource_pack#Contents"><code>pack.mcmeta</code></a> in resource packs.
+            <table>
+              <tr>
+                <td colspan="2">
+                  <b><code>pack</code>*</b><br><i>object</i>
+                  <table>
+                    <tr>
+                      <td>
+                        <b><code>pack_format</code>*</b><br><i>integer</i>
+                      </td>
+                      <td>
+                        The resource pack format used for all files in this pack's <code>assets</code> folder
+                        <br><br>
+                        This must be 13.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b><code>description</code></b><br><a href="https://minecraft.fandom.com/wiki/Commands#Raw_JSON_text"><i>JSON text</i></a>
+                      </td>
+                      <td>
+                        Text shown below the pack name in the resource pack menu
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        <tr>
+        <tr>
+          <td colspan="2">
+            <b><code>data_pack_meta</code></b><br><i>object</i>
+            <br><br>
+            The meta for the data pack data included in this pack
+            <br><br>
+            This is intended to correspond to the <a href="https://minecraft.fandom.com/wiki/Data_pack#pack.mcmeta"><code>pack.mcmeta</code></a> in data packs.
+            <br>
+            It is required if this pack contains a <code>data</code> folder (which will be almost always the case, since it is necessary for adding crafting recipes or block drops).
+            <table>
+              <tr>
+                <td colspan="2">
+                  <b><code>pack</code>*</b><br><i>object</i>
+                  <table>
+                    <tr>
+                      <td>
+                        <b><code>pack_format</code>*</b><br><i>integer</i>
+                      </td>
+                      <td>
+                        The data pack format used for all files in this pack's <code>data</code> folder
+                        <br><br>
+                        This must be 12.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b><code>description</code></b><br><a href="https://minecraft.fandom.com/wiki/Commands#Raw_JSON_text"><i>JSON text</i></a>
+                      </td>
+                      <td>
+                        Text that appears when hovering over the data pack's name in the <code>/datapack list</code> command
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        <tr>
       </table>
     </td>
   </tr>
@@ -160,12 +235,22 @@ JSON format (* = required):
 >         "name": "Thomas Sourtzis",
 >         "role": "Plugin tester"
 >       }
->     ]
+>     ],
+>     "resource_pack_meta": {
+>       "pack": {
+>         "pack_format": 13
+>       }
+>     },
+>     "data_pack_meta": {
+>       "pack": {
+>         "pack_format": 12
+>       }
+>     }
 >   }
 > }
 > ```
 
-*Note:* There is one invalid character in the above UUID, so that you can't accidentally copy it and then forget to change it. You must generate a new UUID for your pack, for example by copying the UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
+*Note:* There is one invalid character in the above UUID, so that you can't accidentally copy it and then forget to change it. You must generate a new UUID for your pack, for example by copying the random UUID that you see when you go to: [www.uuidgenerator.net](https://www.uuidgenerator.net)
 
 </details>
 
