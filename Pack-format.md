@@ -1,7 +1,7 @@
 # Structure
 
 A pack contains:
-* `fiddle_pack.json`
+* `pack.mcmeta`\
   &nbsp;&nbsp;&nbsp;&nbsp;(Properties of the pack)
 * `fiddle` folder\
   &nbsp;&nbsp;&nbsp;&nbsp;(Fiddle-specific, such as where you can define new blocks and items)
@@ -11,7 +11,7 @@ A pack contains:
   &nbsp;&nbsp;&nbsp;&nbsp;(same as [data packs](https://minecraft.fandom.com/wiki/Data_pack))
 
 <details>
-<summary><h2><img src="images/json.png" height="32px"> <code>fiddle_pack.json</code></h2></summary>
+<summary><h2><img src="images/json.png" height="32px"> <code>pack.mcmeta</code></h2></summary>
 
 This file contains information about the pack.
 This is similar to (but not the same as!) the `pack.mcmeta` file in resource and data packs.
@@ -127,7 +127,7 @@ JSON format (* = required):
 
 #### Examples
 
-`fiddle_pack.json` in `Willows.zip`:
+`pack.mcmeta` in `Willows.zip`:
 
 > ```json
 > {
