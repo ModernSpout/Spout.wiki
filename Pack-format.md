@@ -80,6 +80,7 @@ JSON format (* = required):
             <br><br>
             You should update this for each new release of the pack, if it has changes.
             <br>
+            This can be formatted however you like.
             A good version example would be <code>"1.3"</code> or <code>"1.9.2"</code>
           </td>
         </tr>
