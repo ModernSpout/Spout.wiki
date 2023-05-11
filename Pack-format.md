@@ -140,7 +140,7 @@ JSON format (* = required):
 >     "authors": [ "Martijn Muijsers" ],
 >     "credits": [
 >       {
->         "name": "EnzoMortelli",
+>         "name": "Enzo Mortelli",
 >         "role": "Model artist"
 >       },
 >       {
