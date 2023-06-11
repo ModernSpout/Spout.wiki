@@ -1,5 +1,5 @@
 Sometimes, there may be multiple packs that add the same block or item.
-This currently happens frequently with mods: there are a *lot* of [mods that add their own copper to Feed The Beast](https://ftb.fandom.com/wiki/Copper)).
+This currently happens frequently with mods: there are a *lot* of [mods that add their own copper to Feed The Beast](https://ftb.fandom.com/wiki/Copper).
 
 For example, there may be a pack called Masonry that adds `masonry:tuff_stairs`, and also a pack called More Stairs that adds `more_stairs:tuff_stairs`.
 Similarly for items, there may be a pack called All The Nuggets that adds `all_the_nuggets:copper_nugget`, and also a pack called Metal Constructions that adds `metal_construction:copper_nugget`.
