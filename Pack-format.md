@@ -2,9 +2,9 @@
 
 A pack contains:
 * `pack.mcmeta`\
-  &nbsp;&nbsp;&nbsp;&nbsp;(Properties of the pack)
+  &nbsp;&nbsp;&nbsp;&nbsp;(pack information)
 * `fiddle` folder\
-  &nbsp;&nbsp;&nbsp;&nbsp;(Fiddle-specific, such as where you can define new blocks and items)
+  &nbsp;&nbsp;&nbsp;&nbsp;(things that don't fit in a resource or data pack, such as defining custom blocks and items)
 * `assets` folder\
   &nbsp;&nbsp;&nbsp;&nbsp;(same as [resource packs](https://minecraft.fandom.com/wiki/Resource_pack))
 * `data` folder\
