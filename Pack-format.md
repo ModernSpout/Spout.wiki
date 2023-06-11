@@ -62,7 +62,7 @@ JSON format (* = required):
         </tr>
         <tr>
           <td>
-            <b><code>technical_name</code></b><br><i>string</i>
+            <b><code>technical_name</code>*</b><br><i>string</i>
           </td>
           <td>
             The name of the pack to use internally
