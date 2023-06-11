@@ -34,34 +34,16 @@ aliases:
 `to` is the key that is used for the block/item on the server.\
 `from` is a list of keys that are just aliases: they are replaced with the `to` key.
 
-<div align="center">
-  <table>
-    <tr>
-      <td>
-        <div align="center">
-          <table>
-            <tr>
-              <td>
-                <h1>❗</h1>
-              </td>
-              <td>
-                <b>You cannot replace block/item keys that already exist in the world</b>
-              </td>
-            </tr>
-          </table>
-        </div>
-        If you ever started the server with some block or item, then it may have been saved into the world or into plugin data.
-        <br>
-        Currently, it is not possible to load the world data without having those blocks and items registered with their own namespaced key.
-        Therefore, you can not put the namespaced key of those blocks or items (that may already exist in the world data) into a <code>from</code> in the configuration.
-        <br><br>
-        That means, that if you want to alias a version of a block or item key instead of actually loading it, you <b>have to</b> put it in a <code>from</code> <b>before</b> you ever start the server and confirm that you want to add them.
-        <br>
-        Once you have started the server and confirmed that you want to add a block/item with a certain key, that key can not be replaced anymore.
-      </td>
-    </tr>
-  </table>
-</div>
+Here is another example that replaces `more_stairs:tuff_stairs` with `minecraft:tuff_stairs`. You can define such an alias if you are using or previously used a pack that adds a block that was later added into the vanilla game in an update:
+
+```yaml
+aliases:
+  global:
+    materials:
+    - from:
+      - more_stairs:tuff_stairs
+      to: minecraft:tuff_stairs
+```
 
 # Effects
 
@@ -71,9 +53,15 @@ All occurrences of an aliased block/item key (in a `from`) get replaced by the o
 
 For example, if `more_stairs:tuff_stairs` is replaced by `masonry:tuff_stairs` (like in the example above), and the More Stairs pack has a crafting recipe giving `more_stairs:tuff_stairs`, then that crafting recipe will still be added, but `more_stairs:tuff_stairs` will be read as `masonry:tuff_stairs` instead.
 
+## World data
+
+When world data is loaded into memory, all occurrences of an aliased block/item key (in a `from`) get replaced by the one configured as `to`.
+
+For example, when a chunk file contains a `more_stairs:tuff_stairs` block, then it is loaded into memory as `masonry:tuff_stairs`. Later when the chunk is saved again, the block will be saved to the file as `masonry_stairs`.
+
 ## Plugins
 
-All plugins that [use direct comparisons for `Material`](https://github.com/FiddleMC/Fiddle/wiki/Plugin-compatibility#comparisons) will work as normal.
+All plugins that [use `equals` comparisons on `Material`](https://github.com/FiddleMC/Fiddle/wiki/Plugin-compatibility#comparisons) will work as normal.
 
 #### Example
 
