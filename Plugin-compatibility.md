@@ -57,18 +57,13 @@ if (block.getType().getKey().equals(new NamespacedKey("willows", "willow_log")))
 ✔️ Instead, compare `Material` instances directly:
 
 ```java
-// Comparing two Materials is good! This example uses ==
-if (block.getType() == Material.matchMaterial("willows:willow_log")) {
-    ...
-}
-```
-
-```java
 // Comparing two Materials is good! This example uses equals()
 if (block.getType().equals(Material.matchMaterial("willows:willow_log"))) {
     ...
 }
 ```
+
+> ⚠️ Paper plans to replace Bukkit enums, including `Material`, with classes. Therefore, you should only use `.equals(…)`. Do not use `==` comparisons or `switch`.
 
 ### Keys in maps
 
@@ -77,7 +72,7 @@ In addition to the above, you must never use `Material` namespaced keys as a key
 ❌ Do not do this:
 ```java
 // Using Materials' namespaced keys (as strings) as keys in a map is bad:
-Map<String, Integer> countPerMaterial = ...
+Map<String, Integer> countPerMaterial = new HashMap<>();
 ...
 countPerMaterial.put("willows:willow_log", 5);
 countPerMaterial.put(block.getType().getKey().toString(), 6);
@@ -85,7 +80,7 @@ countPerMaterial.put(block.getType().getKey().toString(), 6);
 
 ```java
 // Using Materials' namespaced keys (as NamespacedKeys) as keys in a map is bad:
-Map<NamespacedKey, Integer> countPerMaterial = ...
+Map<NamespacedKey, Integer> countPerMaterial = new HashMap<>();
 ...
 countPerMaterial.put(new NamespacedKey("willows", "willow_log"), 5);
 countPerMaterial.put(block.getType().getKey(), 6);
@@ -95,8 +90,10 @@ countPerMaterial.put(block.getType().getKey(), 6);
 
 ```java
 // Using Material as keys in a map is good!
-Map<Material, Integer> countPerMaterial = ...
+Map<Material, Integer> countPerMaterial = new HashMap<>();
 ...
 countPerMaterial.put(Material.matchMaterial("willows:willow_log"), 5);
 countPerMaterial.put(block.getType(), 6);
 ```
+
+> ⚠️ Paper plans to replace Bukkit enums, including `Material`, with classes. Therefore, you should not use `EnumMap`. Use a map that works for all classes, like `HashMap`, instead.
