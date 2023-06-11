@@ -169,6 +169,14 @@ JSON format (* = required):
                   </table>
                 </td>
               </tr>
+              <tr>
+                <td>
+                  <s><b><code>filter</code></b></s>
+                </td>
+                <td>
+                  <small>(<code>filter</code> on <code>resource_pack_meta</code> is not supported.)</small>
+                </td>
+              </tr>
             </table>
           </td>
         <tr>
@@ -205,6 +213,14 @@ JSON format (* = required):
                       </td>
                     </tr>
                   </table>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <b><code>filter</code></b>
+                </td>
+                <td>
+                  The same as for data packs: see the <a href="https://minecraft.fandom.com/wiki/Data_pack#pack.mcmeta">wiki page</a>
                 </td>
               </tr>
             </table>
