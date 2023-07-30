@@ -5,6 +5,17 @@ The base of a new block or item determines some of the technical properties that
 The base of a new block determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
 For example, if you use the `minecraft:rotated_pillar_block` base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
 
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🧱&nbsp;&nbsp;&nbsp; <b>Bases</b> have been designed and are being worked on,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but they have not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
+<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, only <code>minecraft:base/block</code> is supported.&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
+
 #### <img src="images/blocks/Oak_Planks.webp" height="32px"> `minecraft:base/block`
 
 The most basic type of block: a cube with only 1 block state.
@@ -374,6 +385,17 @@ A (partially grown) amethyst cluster.
 # Items
 
 The base of a new item determines which properties this item has, and inherits some common effects of all items with that base.
+
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🧱&nbsp;&nbsp;&nbsp; <b>Bases</b> have been designed and are being worked on,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but they have not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
+<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, only <code>minecraft:base/item/block</code> is supported.&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
 
 #### <img src="images/items/Brick_JE2_BE2.webp" height="32px"> `minecraft:base/item`
 
