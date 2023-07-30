@@ -233,7 +233,7 @@ JSON format (* = required):
 
 #### Examples
 
-`pack.mcmeta` in `Willows.zip`:
+`pack.mcmeta`:
 
 > ```json
 > {
