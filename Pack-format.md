@@ -273,168 +273,6 @@ JSON format (* = required):
 </details>
 
 <details>
-<summary><h2><img src="images/folder.png" height="32px"> <code>fiddle</code></h2></summary>
-
-This folder contains Fiddle-specific specifications, such as new blocks and items.
-For each namespace, it can contain two folders: `blocks` and `items`.
-
-<details>
-<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/blocks</code></h3></summary>
-
-This folder contains a file for each new block type.
-
-JSON format (* = required):
-
-<table>
-  <tr>
-    <td>
-      <b><code>base</code>*</b><br><i>string</i>
-    </td>
-    <td>
-      <details>
-      <summary>The base of this block</summary>
-      <br>
-      The base determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
-      <br>
-      <i>For example</i>, if you use the <code>"minecraft:base/block/rotated_pillar"</code> base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
-      <br><br>
-      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#blocks">here</a>.
-      </details>
-    </td>
-  </tr>
-</table>
-
-<!--- not sure about this yet
-
-```lua
-{
-  "closest_vanilla_equivalent": "<vanilla block>[<block state>]" or {
-      ↳  The closest vanilla equivalent for this block's states,
-          in terms of look and feel.
-         If it is the same for every of this block's states,
-          it can be a string.
-         Otherwise, it is an object, with multiple values,
-          that each choose a vanilla equivalent for some of this block's states:
-        
-    "<block state filter>": "<vanilla block>[<block state>]"
-        ↳  The vanilla block state
-           For every state of this block, the closest vanilla equivalent
-            must have exactly the same collision box
-            (i.e. every block state of stairs should have another stairs'
-            similar state as a vanilla equivalent).
-           The hitbox (where you can aim to click a block) can be different,
-            but should be the same whenever possible
-            (i.e. choosing 'minecraft:oak_sapling', which has a large hitbox,
-            for a small flower is allowed, but just annoying).
-           If it is a string with the format "<vanilla block>[=]",
-            for example "minecraft:oak_stairs[=]",
-            the closest vanilla equivalent for each block state will be set
-            to the corresponding block state in the vanilla block.
-           If it is a string with a specific block state ("<vanilla block>[<block state>]")
-            (or no block state for blocks without any states), for example
-            "minecraft:barrel[facing=up,open=true]" or "minecraft:magma_block"
-           If it is a single string with a vanilla block and block state
-            ("<vanilla block>[<block state>]"), the closest vanilla equivalent for each
-            block state will be that single block state.
-           If it is
-    ...
-  }   
-}
-```
-
--->
-
-#### Examples
-
-`fiddle/willows/blocks/willow_log.json`:
-* > ```json
-  > {
-  >   "base": "minecraft:base/block/rotated_pillar",
-  >   "closest_vanilla_equivalent": {
-  >     "*": "minecraft:oak_log[=]"
-  >   }
-  > }
-  > ```
-* or shorter:
-  > ```json
-  > {
-  >   "base": "minecraft:base/block/rotated_pillar",
-  >   "closest_vanilla_equivalent": "minecraft:oak_log[=]"
-  > }
-  > ```
-
-`fiddle/metal_working/blocks/gold_stairs.json`:
-> ```json
-> {
->   "base": "minecraft:base/block/stair"
-> }
-> ```
-
-`fiddle/dirt_shapes/blocks/dirt_slab.json`:
-* > ```json
-  > {
-  >   "base": "minecraft:base/block/slab",
-  >   "closest_vanilla_equivalent": {
-  >     "type=bottom,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
-  >     "type=bottom,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
-  >     "type=top,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
-  >     "type=top,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
-  >     "type=double,waterlogged=false": "minecraft:dirt",
-  >     "type=double,waterlogged=true": "minecraft:dirt",
-  >   }
-  > }
-* or shorter (use `*` and `=` first, then override the cases where `type=double`):
-  > ```json
-  > {
-  >   "base": "minecraft:base/block/slab",
-  >   "closest_vanilla_equivalent": {
-  >     "*": "minecraft:mud_brick_slab[=]",
-  >     "type=double": "minecraft:dirt"
-  >   }
-  > }
-  > ```
-
-</details>
-
-<details>
-<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/items</code></h3></summary>
-
-This folder contains a file for each new item type.
-
-JSON format (`*` = required):
-
-<table>
-  <tr>
-    <td>
-      <b><code>base</code>*</b><br><i>string</i>
-    </td>
-    <td>
-      <details>
-      <summary>The base of this item</summary>
-      <br>
-      The base determines which properties this item has,
-      and inherits some common effects of all items with that base.
-      <br><br>
-      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#items">here</a>.
-      </details>
-    </td>
-  </tr>
-</table>
-
-#### Examples
-
-`fiddle/willows/items/willow_log.json`:
-> ```json
-> {
->   "base": "minecraft:base/item/block"
-> }
-> ```
-
-</details>
-
-</details>
-
-<details>
 <summary><h2><img src="images/folder.png" height="32px"> <code>assets</code></h2></summary>
 
 This folder is identical to the `assets` folder in [resource packs](https://minecraft.fandom.com/wiki/Resource_pack).\
@@ -761,3 +599,165 @@ This template returns a reference to an item model that is created for the block
 
 For example
 -->
+
+<details>
+<summary><h2><img src="images/folder.png" height="32px"> <code>fiddle</code></h2></summary>
+
+This folder contains Fiddle-specific specifications, such as new blocks and items.
+For each namespace, it can contain two folders: `blocks` and `items`.
+
+<details>
+<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/blocks</code></h3></summary>
+
+This folder contains a file for each new block type.
+
+JSON format (* = required):
+
+<table>
+  <tr>
+    <td>
+      <b><code>base</code>*</b><br><i>string</i>
+    </td>
+    <td>
+      <details>
+      <summary>The base of this block</summary>
+      <br>
+      The base determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
+      <br>
+      <i>For example</i>, if you use the <code>"minecraft:base/block/rotated_pillar"</code> base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
+      <br><br>
+      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#blocks">here</a>.
+      </details>
+    </td>
+  </tr>
+</table>
+
+<!--- not sure about this yet
+
+```lua
+{
+  "closest_vanilla_equivalent": "<vanilla block>[<block state>]" or {
+      ↳  The closest vanilla equivalent for this block's states,
+          in terms of look and feel.
+         If it is the same for every of this block's states,
+          it can be a string.
+         Otherwise, it is an object, with multiple values,
+          that each choose a vanilla equivalent for some of this block's states:
+        
+    "<block state filter>": "<vanilla block>[<block state>]"
+        ↳  The vanilla block state
+           For every state of this block, the closest vanilla equivalent
+            must have exactly the same collision box
+            (i.e. every block state of stairs should have another stairs'
+            similar state as a vanilla equivalent).
+           The hitbox (where you can aim to click a block) can be different,
+            but should be the same whenever possible
+            (i.e. choosing 'minecraft:oak_sapling', which has a large hitbox,
+            for a small flower is allowed, but just annoying).
+           If it is a string with the format "<vanilla block>[=]",
+            for example "minecraft:oak_stairs[=]",
+            the closest vanilla equivalent for each block state will be set
+            to the corresponding block state in the vanilla block.
+           If it is a string with a specific block state ("<vanilla block>[<block state>]")
+            (or no block state for blocks without any states), for example
+            "minecraft:barrel[facing=up,open=true]" or "minecraft:magma_block"
+           If it is a single string with a vanilla block and block state
+            ("<vanilla block>[<block state>]"), the closest vanilla equivalent for each
+            block state will be that single block state.
+           If it is
+    ...
+  }   
+}
+```
+
+-->
+
+#### Examples
+
+`fiddle/willows/blocks/willow_log.json`:
+* > ```json
+  > {
+  >   "base": "minecraft:base/block/rotated_pillar",
+  >   "closest_vanilla_equivalent": {
+  >     "*": "minecraft:oak_log[=]"
+  >   }
+  > }
+  > ```
+* or shorter:
+  > ```json
+  > {
+  >   "base": "minecraft:base/block/rotated_pillar",
+  >   "closest_vanilla_equivalent": "minecraft:oak_log[=]"
+  > }
+  > ```
+
+`fiddle/metal_working/blocks/gold_stairs.json`:
+> ```json
+> {
+>   "base": "minecraft:base/block/stair"
+> }
+> ```
+
+`fiddle/dirt_shapes/blocks/dirt_slab.json`:
+* > ```json
+  > {
+  >   "base": "minecraft:base/block/slab",
+  >   "closest_vanilla_equivalent": {
+  >     "type=bottom,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
+  >     "type=bottom,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
+  >     "type=top,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
+  >     "type=top,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
+  >     "type=double,waterlogged=false": "minecraft:dirt",
+  >     "type=double,waterlogged=true": "minecraft:dirt",
+  >   }
+  > }
+* or shorter (use `*` and `=` first, then override the cases where `type=double`):
+  > ```json
+  > {
+  >   "base": "minecraft:base/block/slab",
+  >   "closest_vanilla_equivalent": {
+  >     "*": "minecraft:mud_brick_slab[=]",
+  >     "type=double": "minecraft:dirt"
+  >   }
+  > }
+  > ```
+
+</details>
+
+<details>
+<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/items</code></h3></summary>
+
+This folder contains a file for each new item type.
+
+JSON format (`*` = required):
+
+<table>
+  <tr>
+    <td>
+      <b><code>base</code>*</b><br><i>string</i>
+    </td>
+    <td>
+      <details>
+      <summary>The base of this item</summary>
+      <br>
+      The base determines which properties this item has,
+      and inherits some common effects of all items with that base.
+      <br><br>
+      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#items">here</a>.
+      </details>
+    </td>
+  </tr>
+</table>
+
+#### Examples
+
+`fiddle/willows/items/willow_log.json`:
+> ```json
+> {
+>   "base": "minecraft:base/item/block"
+> }
+> ```
+
+</details>
+
+</details>
