@@ -1,3 +1,12 @@
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🧱&nbsp;&nbsp;&nbsp; <b>Aliases</b> have been designed and are being worked on,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but they have not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
+
 Sometimes, there may be multiple packs that add the same block or item.
 This currently happens frequently with mods: there are a *lot* of [mods that add their own copper to Feed The Beast](https://ftb.fandom.com/wiki/Copper).
 
