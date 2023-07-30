@@ -280,7 +280,7 @@ Amongst others, it contains block states, models and textures.
 
 The top-level subfolders have a namespace as name (for example `assets/minecraft` for vanilla resources, or `assets/willows` for resources for a pack named Willows).
 
-Wiki pages for subfolders:
+Wiki links for some subfolders:
 * [`blockstates`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_states)
 * [`models/block`](https://minecraft.fandom.com/wiki/Tutorials/Models#Block_models)
 * [`models/item`](https://minecraft.fandom.com/wiki/Tutorials/Models#Item_models)
@@ -361,7 +361,7 @@ Amongst others, it contains crafting recipes, loot tables and tags.
 
 The top-level subfolders have a namespace as name (for example `data/willows` for resources for a pack named Willows).
 
-Wiki pages for subfolders:
+Wiki links for some subfolders:
 * [`recipes`](https://minecraft.fandom.com/wiki/Recipe#JSON_format)
 * [`tags/<type>`](https://minecraft.fandom.com/wiki/Tag#JSON_format)
 * [`loot_tables/<type>`](https://minecraft.fandom.com/wiki/Loot_table)
@@ -601,13 +601,13 @@ For example
 -->
 
 <details>
-<summary><h2><img src="images/folder.png" height="32px"> <code>fiddle</code></h2></summary>
+<summary><h2><img src="images/folder.png" height="32px"> <code>content</code></h2></summary>
 
-This folder contains Fiddle-specific specifications, such as new blocks and items.
+This folder contains the new blocks and items.
 For each namespace, it can contain two folders: `blocks` and `items`.
 
 <details>
-<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/blocks</code></h3></summary>
+<summary><h3><img src="images/folder.png" height="16px"> <code>content/&lt;namespace&gt;/blocks</code></h3></summary>
 
 This folder contains a file for each new block type.
 
@@ -674,7 +674,7 @@ JSON format (* = required):
 
 #### Examples
 
-`fiddle/willows/blocks/willow_log.json`:
+`content/willows/blocks/willow_log.json`:
 * > ```json
   > {
   >   "base": "minecraft:base/block/rotated_pillar",
@@ -691,14 +691,14 @@ JSON format (* = required):
   > }
   > ```
 
-`fiddle/metal_working/blocks/gold_stairs.json`:
+`content/metal_working/blocks/gold_stairs.json`:
 > ```json
 > {
 >   "base": "minecraft:base/block/stair"
 > }
 > ```
 
-`fiddle/dirt_shapes/blocks/dirt_slab.json`:
+`content/dirt_shapes/blocks/dirt_slab.json`:
 * > ```json
   > {
   >   "base": "minecraft:base/block/slab",
@@ -725,7 +725,7 @@ JSON format (* = required):
 </details>
 
 <details>
-<summary><h3><img src="images/folder.png" height="16px"> <code>fiddle/&lt;namespace&gt;/items</code></h3></summary>
+<summary><h3><img src="images/folder.png" height="16px"> <code>content/&lt;namespace&gt;/items</code></h3></summary>
 
 This folder contains a file for each new item type.
 
@@ -751,7 +751,7 @@ JSON format (`*` = required):
 
 #### Examples
 
-`fiddle/willows/items/willow_log.json`:
+`content/willows/items/willow_log.json`:
 > ```json
 > {
 >   "base": "minecraft:base/item/block"
