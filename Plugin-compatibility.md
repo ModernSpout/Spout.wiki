@@ -2,6 +2,17 @@ Bukkit plugins that use 1.13+ namespaced keys (instead of Bukkit names) already 
 
 # Backwards compatibility
 
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🧱&nbsp;&nbsp;&nbsp; <b>Backwards compatibility mode</b> has been designed and are being worked on,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but has not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
+<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, it is always <i>off</i>.&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
+
 As a server owner, if you have plugins that rely on using Bukkit names, you can choose to use *backwards plugin compatibility mode*.
 
 In this mode, all namespaced keys are placed into the `minecraft:` namespace and given the same Bukkit name.
@@ -14,6 +25,15 @@ Using backwards compatibility mode is **permanent** and must be enabled in `fidd
 You can get and use all custom blocks and items with the regular Bukkit API.
 
 ### Get a custom Material
+
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🧱&nbsp;&nbsp;&nbsp; <b>Getting custom Materials</b> has been designed and are being worked on,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but has not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
 
 ✔️ To get a custom `Material`, use its namespaced key:
 ```java
