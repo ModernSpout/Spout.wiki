@@ -2,13 +2,13 @@
 
 A pack contains:
 * `pack.mcmeta`\
-  &nbsp;&nbsp;&nbsp;&nbsp;(pack information)
-* `fiddle` folder\
-  &nbsp;&nbsp;&nbsp;&nbsp;(things that don't fit in a resource or data pack, such as defining custom blocks and items)
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pack information, such as the pack name and author
 * `assets` folder\
-  &nbsp;&nbsp;&nbsp;&nbsp;(same as [resource packs](https://minecraft.fandom.com/wiki/Resource_pack))
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Same as [resource packs](https://minecraft.fandom.com/wiki/Resource_pack): e.g. textures and models for your custom blocks and items
 * `data` folder\
-  &nbsp;&nbsp;&nbsp;&nbsp;(same as [data packs](https://minecraft.fandom.com/wiki/Data_pack))
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Same as [data packs](https://minecraft.fandom.com/wiki/Data_pack): e.g. crafting recipes, loot tables and tags for your custom blocks and items
+* `content` folder\
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Custom blocks and item properties, e.g. type of block (cube, stairs, slab etc.) and explosion resistance
 
 <details>
 <summary><h2><img src="images/json.png" height="32px"> <code>pack.mcmeta</code></h2></summary>
