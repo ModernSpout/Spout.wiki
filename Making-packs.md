@@ -15,7 +15,7 @@ This allows you to adds custom mechanics to your new blocks and items.
 
 Just place the Fiddle pack files directly into the plugin `.jar` file, and add the plugin to the `plugins` folder as usual.
 
-*Also see:* [Plugin compatibility](https://github.com/FiddleMC/Fiddle/wiki/Plugin-compatibility)
+*Also see:* [Writing plugins](https://github.com/FiddleMC/Fiddle/wiki/Writing-plugins)
 
 # Choosing a namespace
 

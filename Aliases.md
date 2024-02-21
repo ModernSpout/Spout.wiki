@@ -70,7 +70,7 @@ For example, when a chunk file contains a `more_stairs:calcite_stairs` block, th
 
 ## Plugins
 
-All plugins that [use `equals` comparisons on `Material`](https://github.com/FiddleMC/Fiddle/wiki/Plugin-compatibility#comparisons) will work as normal.
+All plugins that [use direct comparisons on `Material`](https://github.com/FiddleMC/Fiddle/wiki/Writing-plugins) will work as normal.
 
 #### Example
 
