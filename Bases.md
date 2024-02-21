@@ -56,7 +56,7 @@ A leaves block.
 * `minecraft:azalea_leaves`
 * `minecraft:flowering_azalea_leaves`
 
-#### <img src="images/blocks/Oak_Stairs_29_JE7_BE6.webp" height="32px"> `minecraft:base/block/stair`
+#### <img src="images/blocks/Oak_Stairs_29_JE7_BE6.webp" height="32px"> `minecraft:base/block/stairs`
 
 A block shaped like stairs.
 
