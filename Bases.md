@@ -11,7 +11,7 @@ For example, if you use the `minecraft:rotated_pillar_block` base, the block wil
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but they have not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
 <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, only <code>minecraft:base/block</code> is supported.&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, only <code>minecraft:base/block</code> and <code>minecraft:base/block/stairs></code> are supported.&nbsp;&nbsp;&nbsp;&nbsp;
 <br>
 &nbsp;
 </td></tr></table>
@@ -392,7 +392,7 @@ The base of a new item determines which properties this item has, and inherits s
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; but they have not been finished and added yet.&nbsp;&nbsp;&nbsp;&nbsp;
 <br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, only <code>minecraft:base/item/block</code> is supported.&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Currently, only <code>minecraft:base/item</code> and <code>minecraft:base/item/block</code> are supported.&nbsp;&nbsp;&nbsp;&nbsp;
 <br>
 &nbsp;
 </td></tr></table>
