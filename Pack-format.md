@@ -60,7 +60,7 @@ JSON format (* = required):
             <br><br>
             This must be a UUID.
             <br>
-            To generate a random UUID, simply open: <a href="https://www.uuidgenerator.net/">www.uuidgenerator.net</a>
+            To generate a new UUID for a new pack, simply open: <a href="https://www.uuidgenerator.net/">www.uuidgenerator.net</a>
             <br><br>
             The unique id should never be changed.
             <br>
