@@ -8,7 +8,7 @@ You can get and use all custom blocks and items with the regular Bukkit API with
 ```java
 Material willowLog = Material.matchMaterial("willows:willow_log");
 ```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▻ [Paper Javadoc for Material.matchMaterial(...)](https://jd.papermc.io/paper/1.19/org/bukkit/Material.html#matchMaterial(java.lang.String))\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▻ [Paper Javadoc for Material.matchMaterial(...)](https://jd.papermc.io/paper/1.20/org/bukkit/Material.html#matchMaterial(java.lang.String))\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(returns null if the Material doesn't exist)
 
 ### Save to a database or file
@@ -16,7 +16,7 @@ Material willowLog = Material.matchMaterial("willows:willow_log");
 ✔️ Use `material.getKey().toString()`
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Example return value:* `"willows:willow_log"`\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▻ [Material.getKey()](https://jd.papermc.io/paper/1.19/org/bukkit/Material.html#getKey())
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▻ [Material.getKey()](https://jd.papermc.io/paper/1.20/org/bukkit/Material.html#getKey())
 
 ❌ Do not use `material.toString()` or `material.name()`
 

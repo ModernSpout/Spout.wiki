@@ -87,7 +87,7 @@ then the code will work for `masonry:calcite_stairs` blocks too.
 
 #### How it works
 
-For any block/item key that has been replaced, [`Material.matchMaterial(<namespaced key>)`](https://jd.papermc.io/paper/1.19/org/bukkit/Material.html#matchMaterial(java.lang.String)) will return the `Material` configured as `to`.
+For any block/item key that has been replaced, [`Material.matchMaterial(<namespaced key>)`](https://jd.papermc.io/paper/1.20/org/bukkit/Material.html#matchMaterial(java.lang.String)) will return the `Material` configured as `to`.
 
 So, for the example above, this:
 ```java

@@ -549,7 +549,7 @@ So, in the example above, the template would be filled by evaluating the JSONPat
 
 Many templates are already included with Fiddle.
 They will help you define new blocks, items, models, crafting recipes and more much faster.
-You can find them in the [GitHub repository `templates` folder](https://github.com/FiddleMC/Fiddle/tree/ver/1.19.4/templates).
+You can find them in the [GitHub repository `templates` folder](https://github.com/FiddleMC/Fiddle/tree/master/templates).
 
 ## Built-in
 
