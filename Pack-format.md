@@ -25,15 +25,30 @@ JSON format (* = required):
       <table>
         <tr>
           <td>
-            <b><code>format</code>*</b><br><i>integer</i>
+            <b><code>supported_formats</code>*</b><br><i>integer</i> | <i>[ integer ]</i> | <i>object</i>
           </td>
           <td>
-            The format of the pack
-            <br><br>
-            This must be 1.
+            The formats of Fiddle pack that are supported.
             <br>
-            This is <i>not</i> the same number as the <code>pack_format</code> in resource and data packs.
-            Those numbers are in <code>resource_pack_meta</code> and <code>data_pack_meta</code>.
+            The current format is <b>1</b>, so that is the version you should use for new packs.
+            <br><br>
+            This can be a single integer, a list of integers, or an object denoting an inclusive range.<br>Examples:
+            <ul>
+              <li><code>"supported_formats": 1</code><br>to indicate support for version 1</li>
+              <li><code>"supported_formats": [1, 3]</code><br>to indicate support for versions 1 and 3</li>
+              <li><code>"supported_formats": {"min_inclusive": 2, "max_inclusive": 4}</code><br>to indicate support for versions 2, 3 and 4</li>
+            </ul> 
+            <br>
+            This number is <i>not</i> the same number as the <code>pack_format</code> in resource and data packs. Below is a table of which Fiddle pack version corresponds to which resource and data pack version:
+            <details>
+              <summary>Version table</summary>
+              <table>
+                <tr><th>Fiddle</th><th>Resource pack</th><th>Data pack</th><th>Minecraft version</th></tr>
+                <tr><td>1</td><td>21</td><td>18</td><td>1.20.4</td>
+              </table>
+            </details>
+            <br>
+            You <i>can</i> use overlays (with Fiddle pack versions, not data pack or resource pack versions).
           </td>
         </tr>
         <tr>
@@ -136,6 +151,7 @@ JSON format (* = required):
             A website for this pack (or the author's website, or a page where the pack is posted)
           </td>
         </tr>
+        <!--
         <tr>
           <td colspan="2">
             <b><code>resource_pack_meta</code>*</b><br><i>object</i>
@@ -146,16 +162,14 @@ JSON format (* = required):
             <table>
               <tr>
                 <td colspan="2">
-                  <b><code>pack</code>*</b><br><i>object</i>
+                  <b><code>pack</code></b><br><i>object</i>
                   <table>
                     <tr>
                       <td>
-                        <b><code>pack_format</code>*</b><br><i>integer</i>
+                        <s><b><code>pack_format</code></b></s>
                       </td>
                       <td>
-                        The resource pack format used for all files in this pack's <code>assets</code> folder
-                        <br><br>
-                        This must be 13.
+                        <small>(not needed, it will be determined by Fiddle automatically)</small>
                       </td>
                     </tr>
                     <tr>
@@ -180,6 +194,8 @@ JSON format (* = required):
             </table>
           </td>
         <tr>
+        -->
+        <!--
         <tr>
           <td colspan="2">
             <b><code>data_pack_meta</code></b><br><i>object</i>
@@ -192,16 +208,14 @@ JSON format (* = required):
             <table>
               <tr>
                 <td colspan="2">
-                  <b><code>pack</code>*</b><br><i>object</i>
+                  <b><code>pack</code></b><br><i>object</i>
                   <table>
                     <tr>
                       <td>
-                        <b><code>pack_format</code>*</b><br><i>integer</i>
+                        <s><b><code>pack_format</code></b></s>
                       </td>
                       <td>
-                        The data pack format used for all files in this pack's <code>data</code> folder
-                        <br><br>
-                        This must be 12.
+                        <small>(not needed, it will be determined by Fiddle automatically)</small>
                       </td>
                     </tr>
                     <tr>
@@ -226,6 +240,15 @@ JSON format (* = required):
             </table>
           </td>
         <tr>
+        -->
+        <tr>
+          <td>
+            <b><code>data_pack_description</code></b><br><i>string</i>
+          </td>
+          <td>
+            Text that appears when hovering over the data pack's name in the <code>/datapack list</code> command
+          </td>
+        </tr>
       </table>
     </td>
   </tr>
@@ -238,7 +261,7 @@ JSON format (* = required):
 > ```json
 > {
 >   "pack": {
->     "format": 1,
+>     "supported_formats": 1,
 >     "uuid": "b8f2e967-a4c2-40h6-8b7a-e3b470d23ffb",
 >     "display_name": "Willows",
 >     "version": "1.2",
@@ -253,17 +276,7 @@ JSON format (* = required):
 >         "name": "Thomas Sourtzis",
 >         "role": "Plugin tester"
 >       }
->     ],
->     "resource_pack_meta": {
->       "pack": {
->         "pack_format": 13
->       }
->     },
->     "data_pack_meta": {
->       "pack": {
->         "pack_format": 12
->       }
->     }
+>     ]
 >   }
 > }
 > ```
