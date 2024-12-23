@@ -30,21 +30,22 @@ JSON format (* = required):
           <td>
             The formats of Fiddle pack that are supported.
             <br>
-            The current format is <b>1</b>, so that is the version you should use for new packs.
+            The current format is <b>2</b>, so that is the version you should use for new packs.
             <br><br>
             This can be a single integer, a list of integers, or an object denoting an inclusive range.<br>Examples:
             <ul>
-              <li><code>"supported_formats": 1</code><br>to indicate support for version 1</li>
+              <li><code>"supported_formats": 2</code><br>to indicate support for version 2</li>
               <li><code>"supported_formats": [1, 3]</code><br>to indicate support for versions 1 and 3</li>
               <li><code>"supported_formats": {"min_inclusive": 2, "max_inclusive": 4}</code><br>to indicate support for versions 2, 3 and 4</li>
             </ul> 
             <br>
             This number is <i>not</i> the same number as the <code>pack_format</code> in resource and data packs. Below is a table of which Fiddle pack version corresponds to which resource and data pack version:
             <details>
-              <summary>Version table</summary>
+              <summary><b>Version table</b></summary>
               <table>
                 <tr><th>Fiddle</th><th>Resource pack</th><th>Data pack</th><th>Minecraft version</th></tr>
-                <tr><td>1</td><td>21</td><td>18</td><td>1.20.4</td>
+                <tr><td>2</td><td>22</td><td>26</td><td>1.20.4</td>
+                <tr><td>1</td><td>15</td><td>15</td><td>1.20.1</td>
               </table>
             </details>
             <br>
@@ -123,6 +124,8 @@ JSON format (* = required):
             <b><code>credits</code></b><br><i>[ object ]</i>
             <br><br>
             Contributors to this pack (pixel artists etc.)
+            <br>
+            (This can also include some of the <code>authors</code> from above again, if you want to specify a specific role.)
             <table>
               <tr>
                 <td>
@@ -629,111 +632,158 @@ JSON format (* = required):
 <table>
   <tr>
     <td>
-      <b><code>base</code>*</b><br><i>string</i>
+      <b><code>parent</code>*</b><br><i>string</i>
     </td>
     <td>
       <details>
-      <summary>The base of this block</summary>
-      <br>
-      The base determines which block states this block has (including their collision boxes), and inherits some common effects of all blocks with that base.
-      <br>
-      <i>For example</i>, if you use the <code>"minecraft:base/block/rotated_pillar"</code> base, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
-      <br><br>
-      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#blocks">here</a>.
+        <summary>The parent block of this block</summary>
+        <br>
+        The parent determines which block states this block has (including their collision boxes), and inherits some of the effects of that parent.
+        <br>
+        <i>For example</i>, if you use <code>"minecraft:oak_log"</code> as parent, the block will have 3 block states (one per axis), and these will be placed correctly based on the block face that a player clicks.
+        <br><br>
+        The effects of the parent that will be inherited can be found on the <a href="https://github.com/FiddleMC/Fiddle/wiki/Parents#blocks">Parents</a> page.
       </details>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <b><code>properties</code></b><br><i>object</i>
+      <table>
+        <tr>
+          <td>
+            <b><code>parent</code></b><br><i>string</i>
+          </td>
+          <td>
+            <details>
+              <summary>The parent from which the properties are inherited</summary>
+              <br>
+              By default, all properties are inherited from the top-level <code>parent</code> value (described above), but if you would like to inherit properties from a different block, you can set this value.
+              <br>
+              For example, you could make a block <code>more_slabs:obsidian_slab</code>, with parent <code>"minecraft:blackstone_slab"</code> and properties parent <code>"minecraft:obsidian"</code>, so that it has the same explosion resistance etc. as obsidian.
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>map_color</code></b><br><i>string</i>
+          </td>
+          <td>
+            <details>
+              <summary>The map color of the block</summary>
+              <br>
+              This must be one of the <a href="https://minecraft.wiki/w/Map_item_format#Base_colors">existing map color names</a>, formatted as a namespaced key, for example <code>"minecraft:metal"</code> or <code>"minecraft:color_blue"</code>.
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>explosion_resistance</code></b><br><i>float</i>
+          </td>
+          <td>
+            <details>
+              <summary>The explosion resistance of the block</summary>
+              <br>
+              This must be 0 or higher.
+              <br>
+              You can find the explosion resistance (als called "blast resistance") of vanilla blocks <a href="https://minecraft.wiki/w/Explosion#Blast_resistance">here</a>.
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>destroy_time</code></b><br><i>float</i>
+          </td>
+          <td>
+            <details>
+              <summary>The time it takes to break the block</summary>
+              <br>
+              For blocks that can be broken, this must be either 0 or higher (0 for instant break). For blocks that are unbreakable (like barrier blocks), this value can be set to -1.
+              <br>
+              You can find the destroy time (also called "hardness") of vanilla blocks <a href="https://minecraft.wiki/w/Breaking#Blocks_by_hardness">here</a>.
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>requires_correct_tool_for_drops</code></b><br><i>boolean</i>
+          </td>
+          <td>
+            <details>
+              <summary>Whether this block requires the correct type of tool (for example, axe or pickaxe) for drops</summary>
+              <br>
+              The correct type of tool is determined by a block tag (for example <code>#mineable/axe</code>).
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>friction</code></b><br><i>float</i>
+          </td>
+          <td>
+            <details>
+              <summary>How much entities slide over this block</summary>
+              <br>
+              This must be between 0.001 and 0.999 (inclusive).
+              <br>
+              For example, the default value is 0.6, but for ice it is 0.98, and for blue ice it is 0.989.
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>ignited_by_lava</code></b><br><i>boolean</i>
+          </td>
+          <td>
+            Whether this block can catch fire when close to lava
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>instrument</code></b><br><i>string</i>
+          </td>
+          <td>
+            <details>
+              <summary>The instrument played when this block is below a note block</summary>
+              <br>
+              This must be one of the <a href="https://minecraft.wiki/w/Note_Block#Instruments">existing instruments</a>, formatted as a namespaced key, for example <code>"minecraft:iron_xylophone"</code> or <code>"minecraft:creeper"</code>.
+            </details>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <b>parent-specific values</b>(*)
+    </td>
+    <td>
+      Depending on the value of <code>parent</code>, there may be some other values that are possible or required. For example, for stairs blocks, an additional <code>full_block_state</code> value is required. You can find which additional values exist on the <a href="https://github.com/FiddleMC/Fiddle/wiki/Parents#blocks">Parents</a> page.
     </td>
   </tr>
 </table>
 
-<!--- not sure about this yet
-
-```lua
-{
-  "closest_vanilla_equivalent": "<vanilla block>[<block state>]" or {
-      ↳  The closest vanilla equivalent for this block's states,
-          in terms of look and feel.
-         If it is the same for every of this block's states,
-          it can be a string.
-         Otherwise, it is an object, with multiple values,
-          that each choose a vanilla equivalent for some of this block's states:
-        
-    "<block state filter>": "<vanilla block>[<block state>]"
-        ↳  The vanilla block state
-           For every state of this block, the closest vanilla equivalent
-            must have exactly the same collision box
-            (i.e. every block state of stairs should have another stairs'
-            similar state as a vanilla equivalent).
-           The hitbox (where you can aim to click a block) can be different,
-            but should be the same whenever possible
-            (i.e. choosing 'minecraft:oak_sapling', which has a large hitbox,
-            for a small flower is allowed, but just annoying).
-           If it is a string with the format "<vanilla block>[=]",
-            for example "minecraft:oak_stairs[=]",
-            the closest vanilla equivalent for each block state will be set
-            to the corresponding block state in the vanilla block.
-           If it is a string with a specific block state ("<vanilla block>[<block state>]")
-            (or no block state for blocks without any states), for example
-            "minecraft:barrel[facing=up,open=true]" or "minecraft:magma_block"
-           If it is a single string with a vanilla block and block state
-            ("<vanilla block>[<block state>]"), the closest vanilla equivalent for each
-            block state will be that single block state.
-           If it is
-    ...
-  }   
-}
-```
-
--->
-
 #### Examples
 
 `content/willows/blocks/willow_log.json`:
-* > ```json
-  > {
-  >   "base": "minecraft:base/block/rotated_pillar",
-  >   "closest_vanilla_equivalent": {
-  >     "*": "minecraft:oak_log[=]"
-  >   }
-  > }
-  > ```
-* or shorter:
-  > ```json
-  > {
-  >   "base": "minecraft:base/block/rotated_pillar",
-  >   "closest_vanilla_equivalent": "minecraft:oak_log[=]"
-  > }
-  > ```
+> ```json
+> {
+>   "parent": "minecraft:oak_log"
+> }
+> ```
 
 `content/metal_working/blocks/gold_stairs.json`:
 > ```json
 > {
->   "base": "minecraft:base/block/stair"
+>   "parent": "minecraft:bamboo_stairs"
 > }
 > ```
 
 `content/dirt_shapes/blocks/dirt_slab.json`:
-* > ```json
-  > {
-  >   "base": "minecraft:base/block/slab",
-  >   "closest_vanilla_equivalent": {
-  >     "type=bottom,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
-  >     "type=bottom,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
-  >     "type=top,waterlogged=false": "minecraft:mud_brick_slab[type=bottom,waterlogged=false]",
-  >     "type=top,waterlogged=true": "minecraft:mud_brick_slab[type=bottom,waterlogged=true]",
-  >     "type=double,waterlogged=false": "minecraft:dirt",
-  >     "type=double,waterlogged=true": "minecraft:dirt",
-  >   }
-  > }
-* or shorter (use `*` and `=` first, then override the cases where `type=double`):
-  > ```json
-  > {
-  >   "base": "minecraft:base/block/slab",
-  >   "closest_vanilla_equivalent": {
-  >     "*": "minecraft:mud_brick_slab[=]",
-  >     "type=double": "minecraft:dirt"
-  >   }
-  > }
-  > ```
+> ```json
+> {
+>   "parent": "minecraft:mud_brick_slab"
+> }
 
 </details>
 
@@ -747,17 +797,62 @@ JSON format (`*` = required):
 <table>
   <tr>
     <td>
-      <b><code>base</code>*</b><br><i>string</i>
+      <b><code>parent</code>*</b><br><i>string</i>
     </td>
     <td>
       <details>
-      <summary>The base of this item</summary>
-      <br>
-      The base determines which properties this item has,
-      and inherits some common effects of all items with that base.
-      <br><br>
-      The possible bases can be found <a href="https://github.com/FiddleMC/Fiddle/wiki/Bases#items">here</a>.
+        <summary>The parent item of this item</summary>
+        <br>
+        The parent determines which properties this item has,
+        and inherits some of the effects of that item.
+        <br>
+        <i>For example</i>, if you use the <code>"minecraft:stone_bricks"</code> as parent, the item will be a block item.
+        <br><br>
+        The effects of the parent that will be inherited can be found on the <a href="https://github.com/FiddleMC/Fiddle/wiki/Parents#items">Parents</a> page.
       </details>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <b><code>properties</code></b><br><i>object</i>
+      <table>
+        <tr>
+          <td>
+            <b><code>parent</code></b><br><i>string</i>
+          </td>
+          <td>
+            <details>
+              <summary>The parent from which the properties are inherited</summary>
+              <br>
+              By default, all properties are inherited from the top-level <code>parent</code> value (described above), but if you would like to inherit properties from a different item, you can set this value.
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>max_stack_size</code></b><br><i>int</i>
+          </td>
+          <td>
+            The max stack size, between 1 and 64 (inclusive)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <b><code>is_fire_resistant</code></b><br><i>boolean</i>
+          </td>
+          <td>
+            If true, this item does not get destroyed from burning in fire or lava (just like netherite items)
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <b>parent-specific values</b>(*)
+    </td>
+    <td>
+      Depending on the value of <code>parent</code>, there may be some other values that are possible or required. For example, for block items, an additional <code>block</code> value is possible (but not required). You can find which additional values exist on the <a href="https://github.com/FiddleMC/Fiddle/wiki/Parents#items">Parents</a> page.
     </td>
   </tr>
 </table>
@@ -767,7 +862,7 @@ JSON format (`*` = required):
 `content/willows/items/willow_log.json`:
 > ```json
 > {
->   "base": "minecraft:base/item/block"
+>   "parent": "minecraft:oak_log"
 > }
 > ```
 
