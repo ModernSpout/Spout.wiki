@@ -2,7 +2,7 @@ This is a detailed guide of what you can do with Fiddle, step by step.
 
 # Paper plugin
 
-To use Fiddle, you msut first have an empty [Paper plugin](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/). In particular, your plugin must have a [bootstrapper](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/#bootstrapper):
+To use Fiddle, you must first have a [Paper plugin](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/). In particular, your plugin must have a [bootstrapper](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/#bootstrapper):
 
 ```java
 public class MyPluginBootstrap implements PluginBootstrap {
