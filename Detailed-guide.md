@@ -16,7 +16,7 @@ public class MyPluginBootstrap implements PluginBootstrap {
 Most functionality requires using Minecraft internals. Therefore, your plugin should have Fiddle as a [dev bundle dependency](https://docs.papermc.io/paper/dev/userdev/). The dev bundle of Fiddle is currently not published anywhere, so you should publish it to your Maven local:
 * Clone the Fiddle repository and open a terminal in its root directory
 * `./gradlew applyPatches`
-* `./publishDevBundleToMavenLocal`
+* `(cd gradle-bin && ./publishDevBundleToMavenLocal)`
 
 # Adding new content
 
