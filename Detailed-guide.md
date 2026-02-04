@@ -360,7 +360,7 @@ event.mapItem(
 
 When registering a simple mapping like above, Fiddle will attempt to display the original item as accurately as possible. For example, the item name, rarity and durability will all be kept at the same value as the original.
 
-You can also register complex mappings with `ItemMappingPipeline.get().compose` (which currently requires using Minecraft internals):
+You can also register complex mappings with `ItemMappingPipeline.get().compose()` (which currently requires using Minecraft internals):
 
 ```java
 context.getLifecycleManager().registerEventHandler(
