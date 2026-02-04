@@ -398,7 +398,7 @@ Unlike blocks, complex mappings for items are not slower than simple mappings, b
 
 Sometimes, you also want to change the text that clients see.
 
-Typically, you want to add some translations, such as names for your blocks, items. These are normally defined in a resource pack, but you likely also want them to be visible to players without the resource pack. That is why Fiddle allows you to register server-side translations that display correctly for each type of client.
+Typically, you want to add some translations, such as names for your blocks and items. These are normally defined in a resource pack, but you likely also want them to be visible to players without the resource pack. That is why Fiddle allows you to register server-side translations that display correctly for each type of client.
 
 To do so, you can register with the `ServerSideTranslationRegistrar.get().compose()` event and add translations:
 
