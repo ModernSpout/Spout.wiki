@@ -450,7 +450,7 @@ context.getLifecycleManager().registerEventHandler(
         nmsEvent.register(
             ClientView.AwarenessLevel.JAVA_DEFAULT,
             handle -> {
-                if (handle.getImmutable().getContents() instanceof TranslatableContents contents) {
+                if (handle.getOriginal().getContents() instanceof TranslatableContents contents) {
                     if (contents.getKey().equals("item.example.ash")) {
                         handle.setMutable(handle.getImmutable().copy().withStyle(ChatFormatting.BOLD));
                     }
