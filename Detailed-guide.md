@@ -178,7 +178,7 @@ event.registry().register(
 
 ## Data pack
 
-To customize the way in which your custom blocks and items behave, you can use a data pack. With a data pack, you can add add block tags (such as `#mineable/shovel`, `#minecraft:anvil`), drop tables for blocks, crafting recipes and more.
+To customize the way in which your custom blocks and items behave, you can use a data pack. With a data pack, you can add block tags (such as `#mineable/shovel`, `#minecraft:anvil`), drop tables for blocks, crafting recipes and more.
 
 It is recommended to put your data pack in your plugin's `src/main/resources/data_pack` folder. For example, you could have the following structure:
 
