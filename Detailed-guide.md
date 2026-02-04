@@ -434,7 +434,7 @@ event.register(
 );
 ```
 
-You can also override existing translations. For example if you want to add a bookshelf for each woodtype, you can rename the vanilla bookshelf:
+You can also override existing translations. For example, if you want to add a bookshelf for each woodtype, you can rename the vanilla bookshelf:
 
 ```java
 event.register("block.minecraft.bookshelf", "Oak Bookshelf");
