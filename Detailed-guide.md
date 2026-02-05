@@ -24,11 +24,11 @@ Most functionality requires using Minecraft internals. Therefore, your plugin sh
 
 To add a new block, [we must register it with its corresponding registry](https://docs.papermc.io/paper/dev/registries/#create-new-entries).
 
-Simply register with the `BlockRegistryEventProvider.BLOCK.compose()` event in your plugin's `bootstrap` method:
+Simply register with the `FiddleEvents.BLOCK_REGISTRY_COMPOSE` event in your plugin's `bootstrap` method:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    BlockRegistryEventProvider.BLOCK.compose(),
+    FiddleEvents.BLOCK_REGISTRY_COMPOSE,
     event -> {
         // Register custom blocks here
     }
@@ -112,11 +112,11 @@ event.registry().register(
 
 ## Items
 
-Adding items works the same as adding blocks: register with the `ItemRegistryEventProvider.ITEM.compose()` event, get the registry and add the new items:
+Adding items works the same as adding blocks: register with the `FiddleEvents.ITEM_REGISTRY_COMPOSE` event, get the registry and add the new items:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    ItemRegistryEventProvider.ITEM.compose(),
+    FiddleEvents.ITEM_REGISTRY_COMPOSE,
     event -> {
         event.registry().register(
             TypedKey.create(RegistryKey.ITEM, Key.key("example:ash")),
@@ -223,11 +223,11 @@ The vanilla client doesn't know about your custom blocks and items. Therefore, w
 
 Before sending any block to the client, Fiddle allows you to map it to a different block.
 
-You can influence how a block looks on the client by registering a mapping. To do this, register with the `BlockMappingPipeline.get().compose()` event and add the desired mappings:
+You can influence how a block looks on the client by registering a mapping. To do this, register with the `FiddleEvents.BLOCK_MAPPING_PIPELINE_COMPOSE` event and add the desired mappings:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    BlockMappingPipeline.get().compose(),
+    FiddleEvents.BLOCK_MAPPING_PIPELINE_COMPOSE,
     event -> {
         // Register mappings here
     }
@@ -328,11 +328,11 @@ Also, note that complex mappings may or may not be run on the main thread. Makin
 
 ## Items
 
-To map items, you can register with the `BuiltInItemMapper.get().compose()` event and add mappings:
+To map items, you can register with the `FiddleEvents.BUILT_IN_ITEM_MAPPER_COMPOSE` event and add mappings:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    BuiltInItemMapper.get().compose(),
+    FiddleEvents.BUILT_IN_ITEM_MAPPER_COMPOSE,
     event -> {
         // Register mappings here
     }
@@ -360,11 +360,11 @@ event.mapItem(
 
 When registering a simple mapping like above, Fiddle will attempt to display the original item as accurately as possible. For example, the item name, rarity and durability will all be kept at the same value as the original.
 
-You can also register complex mappings with `ItemMappingPipeline.get().compose()` (which currently requires using Minecraft internals):
+You can also register complex mappings with `FiddleEvents.ITEM_MAPPING_PIPELINE_COMPOSE` (which currently requires using Minecraft internals):
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    ItemMappingPipeline.get().compose(),
+    FiddleEvents.ITEM_MAPPING_PIPELINE_COMPOSE,
     event -> {
         var nmsEvent = (NMSItemMappingPipelineComposeEvent) event;
         nmsEvent.register(
@@ -400,11 +400,11 @@ Sometimes, you also want to change the text that clients see.
 
 Typically, you want to add some translations, such as names for your blocks and items. These are normally defined in a resource pack, but you likely also want them to be visible to players without the resource pack. That is why Fiddle allows you to register server-side translations that display correctly for each type of client.
 
-To do so, you can register with the `ServerSideTranslationRegistrar.get().compose()` event and add translations:
+To do so, you can register with the `FiddleEvents.SERVER_SIDE_TRANSLATION_REGISTRAR_COMPOSE` event and add translations:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    ServerSideTranslationRegistrar.get().compose(),
+    FiddleEvents.SERVER_SIDE_TRANSLATION_REGISTRAR_COMPOSE,
     event -> {
         // Register translations here
     }
@@ -440,11 +440,11 @@ You can also override existing translations. For example, if you want to add a b
 event.register("block.minecraft.bookshelf", "Oak Bookshelf");
 ```
 
-If you want to change text other than just translations, you can also register custom mappings for text components sent to the client. To do so, register with the `ComponentMappingPipeline.get().compose()` event and add mappings:
+If you want to change text other than just translations, you can also register custom mappings for text components sent to the client. To do so, register with the `FiddleEvents.COMPONENT_MAPPING_PIPELINE_COMPOSE` event and add mappings:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    ComponentMappingPipeline.get().compose(),
+    FiddleEvents.COMPONENT_MAPPING_PIPELINE_COMPOSE,
     event -> {
         var nmsEvent = (NMSComponentMappingPipelineComposeEvent) event;
         nmsEvent.register(
@@ -469,11 +469,11 @@ Be aware that a lot of components are sent to the client, so make sure the code 
 
 Fiddle will add all custom blocks and items to the Bukkit `Material` enum automatically. For example, `example:ash_block` will get a corresponding `Material.FIDDLE_EXAMPLE_ASH_BLOCK`. The format used is always `FIDDLE_<namespace>_<key>`. This format is chosen to prevent collisions with (future) vanilla enums.
 
-You can choose a different enum name too. To do so, register with the `MaterialEnumNameMappingPipeline.get().compose()` event and add mappings:
+You can choose a different enum name too. To do so, register with the `FiddleEvents.MATERIAL_ENUM_MAPPING_PIPELINE_COMPOSE` event and add mappings:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    MaterialEnumNameMappingPipeline.get().compose(),
+    FiddleEvents.MATERIAL_ENUM_MAPPING_PIPELINE,
     event -> {
         event.register(handle -> {
             var key = handle.getSourceValue().getLeft();
