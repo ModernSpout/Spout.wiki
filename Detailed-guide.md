@@ -387,7 +387,7 @@ event.register(builder -> {
 });
 ```
 
-When registering a simple mapping like above, Fiddle will attempt to display the original item as accurately as possible. For example, the item name, rarity and durability will all be kept at the same value as the original.
+When registering a mapping using `to(ItemType)`) like above, Fiddle will attempt to display the original item as accurately as possible. For example, the item name, rarity and durability will all be kept at the same value as the original.
 
 You can also register function mappings:
 
