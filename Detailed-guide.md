@@ -326,13 +326,13 @@ event.register(builder -> {
 });
 ```
 
-This mapping gives you a `handle` (of type `BlockStateMappingHandle`) that you can use to perform your mapping. It provides the following methods:
+This mapping gives you a `handle` (of type `BlockMappingHandle`) that you can use to perform your mapping. It provides the following methods:
 * `getOriginal()` - Returns the original `BlockData`
 * `getImmutable()` - Returns the current `BlockData` to be sent (which may be different from the original if another mapping already changed it)
 * `set(BlockData)` - To change the block state to be sent
-* `getContext()` - Returns a `BlockStateMappingContext` instance, which provides information about the context of the mapping
+* `getContext()` - Returns a `BlockMappingFunctionContext` instance, which provides information about the context of the mapping
 
-The `BlockStateMappingContext` allows you to get more context about the block itself (with `isStateOfPhysicalBlockInWorld()`, `getPhysicalBlockX()`, etc.). You can also use `getClientView()` to get a `ClientView` instance, which provides more detailed information about the player's client.
+The `BlockMappingFunctionContext` allows you to get more context about the block itself (with `isStateOfPhysicalBlockInWorld()`, `getPhysicalBlockX()`, etc.). You can also use `getClientView()` to get a `ClientView` instance, which provides more detailed information about the player's client.
 
 For example, you could use this mapping to send a pumpkin to players with a high ping:
 
