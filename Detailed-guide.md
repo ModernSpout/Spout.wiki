@@ -452,7 +452,7 @@ event.register(
     "item.example.ash",
     "灰", // The text
     "ja_jp", // The language
-    ServerSideTranslationRegistrar.FallbackScope.LANGUAGE_GROUP // Acts as fallback for other languages that start with "ja_"
+    ServerSideTranslations.FallbackScope.LANGUAGE_GROUP // Acts as fallback for other languages that start with "ja_"
 );
 ```
 
@@ -462,7 +462,7 @@ You can also override existing translations. For example, if you want to add a b
 event.register("block.minecraft.bookshelf", "Oak Bookshelf");
 ```
 
-If you want to change text other than just translations, you can also register custom mappings for text components sent to the client. To do so, register with the `FiddleEvents.COMPONENT_MAPPINGS` event and add mappings:
+If you want to change any text component sent to the client, you can also register mappings with the `FiddleEvents.COMPONENT_MAPPING` event:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
@@ -490,11 +490,11 @@ Be aware that a lot of components are sent to the client, so make sure the code 
 
 Fiddle will add all custom blocks and items to the Bukkit `Material` enum automatically. For example, `example:ash_block` will get a corresponding `Material.FIDDLE_EXAMPLE_ASH_BLOCK`. The format used is always `FIDDLE_<namespace>_<key>`. This format is chosen to prevent collisions with (future) vanilla enums.
 
-You can choose a different enum name too. To do so, register with the `FiddleEvents.MATERIAL_ENUM_MAPPING` event and add mappings:
+You can choose a different enum name too. To do so, register with the `FiddleEvents.MATERIAL_ENUM_NAME` event and add mappings:
 
 ```java
 context.getLifecycleManager().registerEventHandler(
-    FiddleEvents.MATERIAL_ENUM_MAPPING,
+    FiddleEvents.MATERIAL_ENUM_NAME,
     event -> {
         event.register(handle -> {
             var key = handle.getSourceValue().getLeft();
