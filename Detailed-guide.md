@@ -178,7 +178,7 @@ event.registry().register(
 
 ## Data pack
 
-To customize the way in which your custom blocks and items behave, you can use a data pack. With a data pack, you can add block tags (such as `#mineable/shovel`, `#minecraft:anvil`), drop tables for blocks, crafting recipes and more.
+To customize the way in which your custom blocks and items behave, you can use a data pack. With a data pack, you can add block tags (such as `#minecraft:mineable/shovel`, `#minecraft:anvil`), drop tables for blocks, crafting recipes and more.
 
 It is recommended to put your data pack in your plugin's `src/main/resources/data_pack` folder. For example, you could have the following structure:
 
@@ -295,7 +295,7 @@ event.register(builder -> {
 * `CLIENT_MOD` - (Does not exist yet) Potential future client with a mod that adds the Fiddle blocks and items client-side
 
 When registering a mapping, it is best to select which `AwarenessLevel`s the mapping should apply to. For example, you could map `example:ash_block` like this:
-* `VANILA`: To `minecraft:light_gray_concrete_powder`\
+* `VANILLA`: To `minecraft:light_gray_concrete_powder`\
   (looks the most similar)
 * `RESOURCE_PACK`: To `minecraft:note_block[instrument=bell,note=1,powered=false]`\
   (with the texture for that note block state being overridden in the resource pack)
