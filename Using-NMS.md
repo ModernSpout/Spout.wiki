@@ -1,3 +1,7 @@
+# TODO
+
+<!--
+
 This is a detailed guide of what you can do with Fiddle, step by step.
 
 # Paper plugin
@@ -507,3 +511,5 @@ context.getLifecycleManager().registerEventHandler(
 ```
 
 Please only do this if you know what you are doing! Changing the enum name for blocks and items that existed on the server previously may corrupt existing plugin data.
+
+-->
