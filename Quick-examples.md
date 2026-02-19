@@ -2,4 +2,4 @@ Below are some quick copy-and-paste examples. If you need more explanation or wa
 
 # TODO
 
-For now read the detailed guide ^
+For now read the step-by-step guide ^

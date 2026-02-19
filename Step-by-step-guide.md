@@ -1,6 +1,6 @@
 This is a step-by-step guide of how to add new blocks and items.
 
-# Paper plugin
+# Setup
 
 To use Fiddle, you must first have a [Paper plugin](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/). In particular, your plugin must have a [bootstrapper](https://docs.papermc.io/paper/dev/getting-started/paper-plugins/#bootstrapper):
 
@@ -10,6 +10,19 @@ public class MyPluginBootstrap implements PluginBootstrap {
     public void bootstrap(BootstrapContext context) {
         // Do bootstrap stuff here
     }
+}
+```
+
+You must have the Fiddle API as a dependency. The Fiddle API is currently not published anywhere, so you should publish it to your Maven local:
+* Clone the Fiddle repository and open a terminal in its root directory
+* `./gradlew applyPatches`
+* `./gradlew :fiddle-api:publishToMavenLocal`
+
+Typically, you add the following to your plugin's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("org.fiddlemc.fiddle:fiddle-api:1.21.11-R0.1-SNAPSHOT")
 }
 ```
 
@@ -58,7 +71,7 @@ Next, we configure some standard properties of the block. For example, the map c
 ```java
 // It shows up light gray on maps
 builder.mapColor(BlockType.LIGHT_GRAY_WOOL);
-// It drops nothing unless broken with the right tool (a shovel, as defined in the included data pack)
+// It drops nothing unless broken with the right tool (which tool is defined using a tag in the included data pack)
 builder.requiresCorrectToolForDrops(); 
 // It breaks when pushed by a piston
 builder.pushReaction(PistonMoveReaction.BREAK);
@@ -264,9 +277,9 @@ event.register(builder -> {
                 // If it is above y = 128
                 if (handle.getContext().getPhysicalBlockY() > 128) {
                     // Replace it by snowy grass
-                    Snowable grassBlock = BlockType.GRASS_BLOCK.createBlockData();
-                    grassBlock.setSnowy(true);
-                    handle.set(grassBlock);
+                    Snowable grassBlockState = BlockType.GRASS_BLOCK.createBlockData();
+                    grassBlockState.setSnowy(true);
+                    handle.set(grassBlockState);
                 }
             }
         },
@@ -343,7 +356,7 @@ You can also register function mappings:
 ```java
 event.register(builder -> {
     builder.everyAwarenessLevel();
-    builder.from(Items.CRAFTING_TABLE);
+    builder.from(ItemType.CRAFTING_TABLE);
     builder.to(handle -> {
         // Add a lore line to each crafting table
         var newLore = Component.text("This is a very important block for beginners!")
