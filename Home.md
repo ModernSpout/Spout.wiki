@@ -29,6 +29,3 @@ I want to understand how to customize my blocks and items
 I am okay with using Minecraft internals, and I want maximize customization and performance
 </td>
 </table></div>
-
-<h2><a href="https://github.com/FiddleMC/Fiddle/wiki/Quick-guide">I just want to be adding new blocks and items in a few minutes,<br>show me a quick guide</a></h2>
-<h2><a href="https://github.com/FiddleMC/Fiddle/wiki/Detailed-guide">I want to be able to customize every detail,<br>teach me everything</a></h2>
