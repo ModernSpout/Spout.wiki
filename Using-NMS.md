@@ -1,4 +1,4 @@
-It is possible to add custom blocks and items without using Minecraft internals (also called NMS = `net.minecraft.server`). However, interacting with the internal code directly allows for more customization and better performance.
+It is possible to add custom blocks and items without using Minecraft internals. However, interacting with the internal code (also called NMS = `net.minecraft.server`) directly allows for more customization and better performance.
 
 This guide assumes you already read the [step-by-step guide](https://github.com/FiddleMC/Fiddle/wiki/Step-by-step-guide).
 
@@ -45,7 +45,7 @@ context.getLifecycleManager().registerEventHandler(
 `BlockRegistryEntryBuilderNMS` provides two highly flexible methods:
 * `factoryNMS(..)`\
   This method is more flexible than the `inheritsFrom...` API methods.\
-  It allows you to use our own factory that returns a `net.minecraft.world.level.Block` instance.
+  It allows you to choose a factory that returns a `net.minecraft.world.level.Block` instance.
   You call this method if you want to use a specific `Block` class, such as `StairBlock`, `AnvilBlock`, `FlowerPotBlock` etc., or even your own class that extends `Block`.
 * `propertiesNMS(..)`\
   This method is more flexible than the API methods to change properties.
