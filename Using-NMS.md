@@ -149,10 +149,10 @@ context.getLifecycleManager().registerEventHandler(
 );
 ```
 
-Mappings are added by calling `register(..)`:
+Mappings are added by calling `registerNMS(..)`:
 
 ```java
-eventNMS.register(builder -> {
+eventNMS.registerNMS(builder -> {
     // Define the mapping here
 });
 ```
