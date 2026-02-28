@@ -61,8 +61,9 @@ First, we choose the parent of the block. The `builder` has many `inheritsFrom..
 Here is an example of making a block a stairs block (which requires providing the corresponding non-stairs block):
 
 ```java
+// This block is stairs based on ash_block
 builder.inheritsFromStairs(
-    Registry.BLOCK.get(Key.key("example:ash"))
+    Registry.BLOCK.get(Key.key("example:ash_block"))
 );
 ```
 
@@ -349,7 +350,7 @@ event.register(builder -> {
 });
 ```
 
-When registering a mapping using `to(ItemType)`) like above, Fiddle will attempt to display the original item as accurately as possible. For example, the item name, rarity and durability will all be kept at the same value as the original.
+When registering a mapping using `to(ItemType)` like above, Fiddle will attempt to display the original item as accurately as possible. For example, the item name, rarity and durability will all be kept at the same value as the original.
 
 You can also register function mappings:
 
