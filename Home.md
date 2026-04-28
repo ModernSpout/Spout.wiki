@@ -1,31 +1,14 @@
-Choose one of the following options:
+Making a Spout plugin is surprisingly simple.
 
-<div align="center"><table>
-<tr>
-<td width="33%" align="center">
-<h2><a href="https://github.com/FiddleMC/Fiddle/wiki/Quick-examples">
-Quick examples
-</a></h2>
-</td>
-<td align="center">
-<h2><a href="https://github.com/FiddleMC/Fiddle/wiki/Step-by-step-guide">
-Step-by-step guide
-</a></h2>
-</td>
-<td width="33%" align="center">
-<h2><a href="https://github.com/FiddleMC/Fiddle/wiki/Using-NMS">
-Using NMS
-</a></h2>
-</td>
-</tr>
-<tr>
-<td>
-I want to add new blocks and items in a few minutes, I don't care about the details
-</td>
-<td>
-I want to understand how to customize my blocks and items
-</td>
-<td>
-I am okay with using Minecraft internals, and I want maximize customization and performance
-</td>
-</table></div>
+You can clone the [blank template](https://github.com/ModernSpout/Spout-plugin-template) or [example plugin](https://github.com/ModernSpout/Spout-plugin-example) to get started quickly, or make a project from scratch.
+
+On the right, you can navigate the wiki. Topics are ordered from the easiest way to add content, to more and more customization.
+
+For those who want to be done quickly:
+
+1. [Project setup](1.-Project-setup)
+1. [Adding blocks and items with a data pack](2.-Adding-blocks-and-items-with-a-data-pack)
+
+For those who want more customization:
+
+3. (to be written soon)
