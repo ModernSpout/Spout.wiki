@@ -7,7 +7,7 @@ On the right, you can navigate the wiki. Topics are ordered from the easiest way
 For those who want to be done quickly:
 
 1. [Project setup](1.-Project-setup)
-1. [Adding blocks and items with a data pack](2.-Adding-blocks-and-items-with-a-data-pack)
+1. [Adding blocks and items](2.-Adding-blocks-and-items)
 
 For those who want more customization:
 
