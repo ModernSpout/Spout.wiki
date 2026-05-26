@@ -15,7 +15,8 @@ If you want to be done quickly:
 
 1. [Project setup](1.-Project-setup)
 1. [Adding blocks and items](2.-Adding-blocks-and-items)
+1. [Using custom blocks and items in plugin code](3.-Using-custom-blocks-and-items-in-plugin-code)
 
 If you want more customization:
 
-3. (to be written soon)
+4. (to be written soon)
